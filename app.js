@@ -459,3 +459,29 @@ async function loadTrendingPosts() {
 }
 
 loadTrendingPosts();
+
+// Polaroid TT Meetups switcher on index.html
+const TT_PHOTOS = [
+  { src: "assets/tt/tt-2025-09-1.jpg", caption: "Sesi Teh Tarik — Sep 2025" },
+  { src: "assets/tt/tt-2024-10-1.jpg", caption: "Overnight TT @ Yusof Bistro — Oct 2024" },
+  { src: "assets/tt/tt-2023-06-1.jpg", caption: "Mid-Year TT — Jun 2023" },
+  { src: "assets/tt/tt-2023-01-1.jpg", caption: "TT Pembukaan — Jan 2023" },
+  { src: "assets/tt/tt-2022-08-1.jpg", caption: "First Group TT — Aug 2022" }
+];
+
+const ttImg = document.getElementById("ttImg");
+const ttCaption = document.getElementById("ttCaption");
+const ttPrev = document.getElementById("ttPrev");
+const ttNext = document.getElementById("ttNext");
+let ttIdx = 0;
+
+function showTt(idx) {
+  if (!ttImg || !ttCaption) return;
+  ttIdx = (idx + TT_PHOTOS.length) % TT_PHOTOS.length;
+  ttImg.src = TT_PHOTOS[ttIdx].src;
+  ttImg.alt = TT_PHOTOS[ttIdx].caption;
+  ttCaption.textContent = TT_PHOTOS[ttIdx].caption;
+}
+
+ttPrev?.addEventListener("click", () => showTt(ttIdx - 1));
+ttNext?.addEventListener("click", () => showTt(ttIdx + 1));
