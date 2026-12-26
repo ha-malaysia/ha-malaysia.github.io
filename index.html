@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home Assistant Malaysia — Community Hub</title>
   <meta name="description" content="Home Assistant Malaysia — community-driven hub for Malaysians building local smart homes with Home Assistant. Est. 15 March 2021." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ha-malaysia.github.io/" />
+  <meta property="og:title" content="The Home Assistant Community Malaysia" />
+  <meta property="og:description" content="Malaysian smart home builders, local integrations, Teh Tarik meetups, and community highlights." />
+  <meta property="og:image" content="https://ha-malaysia.github.io/assets/github-org-logo.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -39,8 +45,21 @@
       <div class="header-actions">
         <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle">Telegram</a>
         <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary">Join FB Group</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </div>
     </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#community">Community</a>
+      <a href="#meetups">TT Meetups</a>
+      <a href="#trending">Trending</a>
+      <a href="#projects">MY Projects</a>
+      <a href="#rules">Rules &amp; Contact</a>
+      <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram (@HAssMalaysia)</a>
+    </nav>
   </header>
 
   <main>
@@ -162,7 +181,12 @@
             <h2>Community-Built Malaysian Integrations &amp; Projects</h2>
             <p>Open-source integrations, utilities, and guides built by Malaysians for Malaysian homes.</p>
           </div>
-          <input id="projectSearch" type="search" class="search-input" placeholder="Search TNB, Daikin, Proton, Air Selangor..." aria-label="Search Malaysian projects" />
+          <div class="project-controls">
+            <input id="projectSearch" type="search" class="search-input" placeholder="Search TNB, Daikin, Proton, Air Selangor..." aria-label="Search Malaysian projects" />
+            <a href="https://github.com/ha-malaysia/ha-malaysia.github.io/issues/new?title=Add+Malaysian+Project%3A+" target="_blank" rel="noopener" class="btn btn-subtle">
+              + Submit Project
+            </a>
+          </div>
         </div>
 
         <div class="filter-row" id="projectFilters">
@@ -211,8 +235,10 @@
               <li><strong>No promotions or spam</strong> — Give more to this group than you take. Self-promotion and irrelevant links aren't allowed.</li>
               <li><strong>Be kind and courteous</strong> — Create a welcoming environment; healthy debates are natural, kindness is required.</li>
               <li><strong>No hate speech or bullying</strong> — Everyone should feel safe; degrading comments are not tolerated.</li>
-              <li><strong>Respect everyone's privacy</strong> — What's shared in the group stays in the group.</li>
+              <li><strong>Respect everyone's privacy</strong> — Personal discussions in the group stay in the group.</li>
             </ol>
+            <br />
+            <p class="muted-note">Only open-source projects, community meetups, and admin-selected highlights are featured on this hub.</p>
           </div>
 
           <div class="material-card">
@@ -278,6 +304,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

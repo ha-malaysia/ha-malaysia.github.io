@@ -178,6 +178,49 @@ a:hover {
   gap: 8px;
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  padding: 8px 20px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+.mobile-nav a {
+  padding: 9px 4px;
+  font-weight: 600;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
+
+.project-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -229,9 +272,9 @@ a:hover {
   background-position: center;
   background-size: cover;
   color: #002332;
-  padding: 260px 24px 36px;
+  padding: 112px 22px 34px;
   text-align: left;
-  min-height: 520px;
+  min-height: 410px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -873,9 +916,15 @@ a:hover {
   .nav-links, .pill-badge {
     display: none;
   }
+  .menu-toggle {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 520px) {
+  .header-actions .btn-subtle {
+    display: none;
+  }
   .header-inner {
     gap: 8px;
   }

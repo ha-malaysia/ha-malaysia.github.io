@@ -303,7 +303,7 @@ const filters = document.getElementById("projectFilters");
 const searchInput = document.getElementById("projectSearch");
 const expandWrap = document.getElementById("projectsExpandWrap");
 const expandBtn = document.getElementById("projectsExpandBtn");
-const INITIAL_ALL_LIMIT = 6;
+const INITIAL_ALL_LIMIT = window.innerWidth <= 680 ? 3 : 6;
 let activeCategory = "all";
 let isExpanded = false;
 
@@ -530,3 +530,19 @@ async function loadHaVersion() {
 }
 
 loadHaVersion();
+
+// Mobile navigation menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+menuToggle?.addEventListener("click", () => {
+  const isOpen = mobileNav.classList.toggle("open");
+  mobileNav.hidden = !isOpen;
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+mobileNav?.addEventListener("click", (e) => {
+  if (e.target.closest("a")) {
+    mobileNav.classList.remove("open");
+    mobileNav.hidden = true;
+    menuToggle?.setAttribute("aria-expanded", "false");
+  }
+});
