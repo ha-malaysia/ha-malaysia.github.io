@@ -462,6 +462,7 @@ loadTrendingPosts();
 
 // Polaroid TT Meetups switcher on index.html
 const TT_PHOTOS = [
+  { src: "assets/tt/tt-2026-01-1.jpg", caption: "Sesi Teh Tarik — New Year 2026" },
   { src: "assets/tt/tt-2025-09-1.jpg", caption: "Sesi Teh Tarik — Sep 2025" },
   { src: "assets/tt/tt-2024-10-1.jpg", caption: "Overnight TT @ Yusof Bistro — Oct 2024" },
   { src: "assets/tt/tt-2023-06-1.jpg", caption: "Mid-Year TT — Jun 2023" },
