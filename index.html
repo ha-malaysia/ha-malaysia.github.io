@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -41,31 +41,35 @@
   </header>
 
   <main>
-    <!-- Official HA-style Cyan Gradient Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-kicker">
-          <img src="assets/my-flag.svg" alt="" width="15" height="15" class="kicker-flag" />
-          Est. 15 March 2021 · #homeassistantmalaysia
-        </div>
-        <h1>Home Assistant Community<br />Malaysia</h1>
-        <p class="hero-lead">
-          A welcoming community for Malaysians who share a common interest in home automation powered by
-          <strong>Home Assistant</strong> — from beginners wiring their first smart switch to builders creating local integrations.
-        </p>
-        <div class="hero-buttons">
-          <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-primary">
-            Join Facebook Group
-          </a>
-          <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-secondary">
-            Community Learning Guides
-          </a>
-          <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-hero-secondary">
-            Join Telegram
-          </a>
+    <!-- Official HA Community-style Hero Card -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="hero-kicker">
+              <img src="assets/my-flag.svg" alt="" width="15" height="15" class="kicker-flag" />
+              Est. 15 March 2021 · #homeassistantmalaysia
+            </div>
+            <h1>The Home Assistant Community Malaysia</h1>
+            <p class="hero-lead">
+              Connect with Malaysian makers, tinkerers, and smart home enthusiasts. Share ideas, ask questions,
+              and discover ways to make your home smarter, more private, and truly yours.
+            </p>
+            <div class="hero-buttons">
+              <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-mint">
+                Join Facebook Group
+              </a>
+              <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-light">
+                Learning Guides
+              </a>
+              <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-hero-light">
+                Join Telegram
+              </a>
+            </div>
+          </div>
+          <img src="assets/hero-flag-br.png" alt="" class="hero-flag-br" aria-hidden="true" />
         </div>
       </div>
-      <img src="assets/hero-flag-br.png" alt="" class="hero-flag-br" aria-hidden="true" />
     </section>
 
     <!-- Community Overview -->
@@ -183,10 +187,10 @@
             <p>Start with the community's curated Learning Content or ask directly in the Facebook Group &amp; Telegram.</p>
           </div>
           <div class="highlight-actions">
-            <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-primary">
+            <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-mint">
               Browse Learning Guides
             </a>
-            <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-secondary">
+            <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-light">
               Open FB Group
             </a>
           </div>
@@ -228,22 +232,49 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-links">
-        <strong>Home Assistant Malaysia</strong>
-        <span>·</span>
-        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener">Facebook Group</a>
-        <span>·</span>
-        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram</a>
-        <span>·</span>
-        <a href="https://www.home-assistant.io/" target="_blank" rel="noopener">home-assistant.io</a>
+    <div class="footer-skyline-wrap" aria-hidden="true">
+      <img src="assets/footer-skyline.svg" alt="" class="footer-skyline" />
+    </div>
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="assets/ha-logo.png" alt="Home Assistant" width="32" height="32" />
+            <span class="footer-brand-title">Home Assistant Malaysia</span>
+          </div>
+          <p class="footer-blurb">
+            Community-run hub for Malaysian smart home builders. Founded 15 March 2021 · 4,050+ members.
+          </p>
+          <p class="disclaimer">
+            Unofficial community resource — not affiliated with Nabu Casa or the Open Home Foundation.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener">Facebook Group</a></li>
+            <li><a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram (@HAssMalaysia)</a></li>
+            <li><a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener">Learning Guides</a></li>
+            <li><a href="gallery.html">TT Meetups Gallery</a></li>
+            <li><a href="https://github.com/ha-malaysia" target="_blank" rel="noopener">GitHub Organization</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#trending">Trending in the Group</a></li>
+            <li><a href="#projects">Malaysian Integrations</a></li>
+            <li><a href="#rules">Rules &amp; Moderators</a></li>
+            <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant</a></li>
+            <li><a href="https://www.home-assistant.io/community" target="_blank" rel="noopener">Home Assistant Community</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="disclaimer">
-        Unofficial community resource for Home Assistant Malaysia — not affiliated with Nabu Casa or the Open Home Foundation.
-      </p>
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

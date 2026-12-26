@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Subtle KL + Smart Home skyline silhouette matching home-assistant.io footer -->
+  <g fill="#edf1f7">
+    <!-- Left suburban / terrace houses -->
+    <path d="M0 130 V82 H42 V64 L68 44 L94 64 V82 H125 V130 Z" />
+    <rect x="135" y="72" width="54" height="58" rx="3" />
+    <!-- Gap for HA house icon at x=195..250 -->
+    <rect x="262" y="64" width="60" height="66" rx="3" />
+    <rect x="332" y="84" width="48" height="46" rx="2" />
+
+    <!-- KL Tower (Menara KL) -->
+    <path d="M442 130 L446 62 H437 L434 52 L441 44 H455 L462 52 L459 62 H450 L454 130 Z" />
+    <rect x="447" y="16" width="2.4" height="28" />
+    <circle cx="448.2" cy="40" r="4" />
+
+    <!-- Mid-rise smart buildings -->
+    <rect x="488" y="68" width="58" height="62" rx="3" />
+    <rect x="556" y="82" width="46" height="48" rx="2" />
+    <path d="M614 130 V76 L642 56 L670 76 V130 Z" />
+
+    <!-- Petronas Twin Towers (KLCC) -->
+    <!-- Left Tower -->
+    <path d="M726 130 V58 H731 V44 H736 V32 H740 V12 H742 V32 H746 V44 H751 V58 H756 V130 Z" />
+    <!-- Skybridge -->
+    <rect x="754" y="68" width="24" height="6" />
+    <!-- Right Tower -->
+    <path d="M776 130 V58 H781 V44 H786 V32 H790 V12 H792 V32 H796 V44 H801 V58 H806 V130 Z" />
+
+    <!-- Right smart buildings & Malaysian terrace homes -->
+    <rect x="832" y="74" width="56" height="56" rx="3" />
+    <rect x="898" y="58" width="64" height="72" rx="3" />
+    <path d="M976 130 V82 L1006 60 L1036 82 V130 Z" />
+    <rect x="1048" y="70" width="58" height="60" rx="3" />
+    <rect x="1116" y="86" width="52" height="44" rx="2" />
+    <path d="M1180 130 V66 H1238 V130 Z" />
+    <rect x="1248" y="80" width="64" height="50" rx="3" />
+    <path d="M1324 130 V74 L1356 50 L1388 74 V130 Z" />
+    <rect x="1398" y="86" width="42" height="44" />
+  </g>
+
+  <!-- Subtle smart-home icons inside building silhouettes -->
+  <g fill="#fbfbfb" opacity="0.9">
+    <!-- Bulb in building x=262 -->
+    <circle cx="292" cy="88" r="8" />
+    <rect x="288" y="98" width="8" height="4" rx="1" />
+    <!-- Thermometer in building x=488 -->
+    <rect x="514" y="82" width="6" height="18" rx="3" />
+    <circle cx="517" cy="103" r="5" />
+    <!-- Wifi/signal in building x=898 -->
+    <circle cx="930" cy="96" r="3" />
+    <path d="M922 89 a11 11 0 0 1 16 0" fill="none" stroke="#fbfbfb" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M917 83 a18 18 0 0 1 26 0" fill="none" stroke="#fbfbfb" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+</svg>
