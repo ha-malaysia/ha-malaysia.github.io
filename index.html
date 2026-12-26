@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Assistant Malaysia — Community Hub</title>
+  <meta name="description" content="Home Assistant Malaysia — community-driven hub for Malaysians building local smart homes with Home Assistant. Est. 15 March 2021." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon-wrap" aria-hidden="true">
+          <img src="assets/ha-logo.png" alt="Home Assistant" class="ha-house-img" width="36" height="36" />
+          <img src="assets/my-flag.svg" alt="" class="brand-flag-badge" width="17" height="17" />
+        </span>
+        <span class="brand-stack">
+          <span class="brand-main">Home Assistant <span class="pill-badge">4,050+</span></span>
+          <span class="brand-sub">Malaysia</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#community">Community</a>
+        <a href="#trending">Trending</a>
+        <a href="#projects">MY Projects</a>
+        <a href="#rules">Rules &amp; Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle">Telegram</a>
+        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary">Join FB Group</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Official HA-style Cyan Gradient Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-kicker">
+          <img src="assets/my-flag.svg" alt="" width="15" height="15" class="kicker-flag" />
+          Est. 15 March 2021 · #homeassistantmalaysia
+        </div>
+        <h1>Home Assistant Community<br />Malaysia</h1>
+        <p class="hero-lead">
+          A welcoming community for Malaysians who share a common interest in home automation powered by
+          <strong>Home Assistant</strong> — from beginners wiring their first smart switch to builders creating local integrations.
+        </p>
+        <div class="hero-buttons">
+          <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-primary">
+            Join Facebook Group
+          </a>
+          <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-secondary">
+            Community Learning Guides
+          </a>
+          <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-hero-secondary">
+            Join Telegram
+          </a>
+        </div>
+      </div>
+      <img src="assets/hero-flag-br.png" alt="" class="hero-flag-br" aria-hidden="true" />
+    </section>
+
+    <!-- Community Overview -->
+    <section id="community" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Inside Our Community</h2>
+          <p>Whether you're renovating a new house, monitoring TNB solar bills, or tinkering with ESPHome — you're in the right place.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">💬</div>
+            <h3>Bilingual &amp; Friendly</h3>
+            <p>Discussions flow naturally in English and Bahasa Melayu. Beginners and veterans alike help troubleshoot wiring, YAML, and device choices.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📚</div>
+            <h3>Community Learning Guides</h3>
+            <p>Step-by-step tutorials contributed by members — covering Huawei Solar, Shelly Energy Dashboard, remote access, and local setups.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🛠️</div>
+            <h3>Built for Local Needs</h3>
+            <p>Members actively build and share open-source tools for Malaysian homes: TNB tariffs, Daikin MY, Proton cars, JAKIM prayer times, and more.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending in the Group (loaded from posts.json) -->
+    <section id="trending" class="section section-surface">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2>Trending in the Group</h2>
+            <p>Popular posts, tutorials, and showcases from our private Facebook group. Sign in to Facebook to join the full thread.</p>
+          </div>
+          <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-subtle">
+            Open Live Feed →
+          </a>
+        </div>
+        <div id="trendingGrid" class="project-grid">
+          <p class="muted-note">Loading highlights...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community-Built Malaysian Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2>Community-Built Malaysian Integrations &amp; Projects</h2>
+            <p>Open-source integrations, utilities, and guides built by Malaysians for Malaysian homes.</p>
+          </div>
+          <input id="projectSearch" type="search" class="search-input" placeholder="Search TNB, Daikin, Proton, Air Selangor..." aria-label="Search Malaysian projects" />
+        </div>
+
+        <div class="filter-row" id="projectFilters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="energy">Energy &amp; Utilities</button>
+          <button class="filter-chip" data-filter="climate">Weather, Flood &amp; AC</button>
+          <button class="filter-chip" data-filter="transport">Transport &amp; Auto</button>
+          <button class="filter-chip" data-filter="islamic">Islamic &amp; Lifestyle</button>
+          <button class="filter-chip" data-filter="diy">DIY &amp; Hardware</button>
+        </div>
+
+        <div id="projectsGrid" class="project-grid"></div>
+        <div id="projectsExpandWrap" class="expand-wrap" hidden>
+          <button id="projectsExpandBtn" class="btn btn-subtle" type="button">Show all projects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Banner -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="highlight-banner">
+          <div>
+            <h3>Have a question or a smart home build to share?</h3>
+            <p>Start with the community's curated Learning Content or ask directly in the Facebook Group &amp; Telegram.</p>
+          </div>
+          <div class="highlight-actions">
+            <a href="https://www.facebook.com/groups/homeassistantmalaysia/learning_content/" target="_blank" rel="noopener" class="btn btn-hero-primary">
+              Browse Learning Guides
+            </a>
+            <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-hero-secondary">
+              Open FB Group
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Group Rules & Leadership -->
+    <section id="rules" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div class="material-card">
+            <h3>📜 Community Rules</h3>
+            <ol class="rules-list">
+              <li><strong>No promotions or spam</strong> — Give more to this group than you take. Self-promotion and irrelevant links aren't allowed.</li>
+              <li><strong>Be kind and courteous</strong> — Create a welcoming environment; healthy debates are natural, kindness is required.</li>
+              <li><strong>No hate speech or bullying</strong> — Everyone should feel safe; degrading comments are not tolerated.</li>
+              <li><strong>Respect everyone's privacy</strong> — What's shared in the group stays in the group.</li>
+            </ol>
+          </div>
+
+          <div class="material-card">
+            <h3>📬 Reach Out to Our Moderators</h3>
+            <p class="muted-note">
+              Need help with a post, want to report spam, or have a Malaysian integration/guide you'd like featured on this hub?
+            </p>
+            <div class="contact-actions">
+              <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary">
+                Message via Facebook Group
+              </a>
+              <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle">
+                Chat on Telegram (@HAssMalaysia)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <strong>Home Assistant Malaysia</strong>
+        <span>·</span>
+        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener">Facebook Group</a>
+        <span>·</span>
+        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram</a>
+        <span>·</span>
+        <a href="https://www.home-assistant.io/" target="_blank" rel="noopener">home-assistant.io</a>
+      </div>
+      <p class="disclaimer">
+        Unofficial community resource for Home Assistant Malaysia — not affiliated with Nabu Casa or the Open Home Foundation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

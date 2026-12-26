@@ -1,0 +1,68 @@
+[
+  {
+    "author": "Wai Keen Woon",
+    "date": "Featured",
+    "tag": "Integration",
+    "title": "GO DAIKIN Malaysia (godaikin-ha)",
+    "text": "Unofficial HACS custom integration for Daikin Malaysia smart air conditioners — bringing local AC control and status into Home Assistant.",
+    "reactions": 50,
+    "comments": 13,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia"
+  },
+  {
+    "author": "Salihin Saealal",
+    "date": "Featured",
+    "tag": "Energy",
+    "title": "TNB Calculator (home-assistant-tnb-calculator)",
+    "text": "HACS integration for solar & non-solar TNB electricity bill estimation, Time-of-Use tracking, and ready-to-use Energy Dashboard templates.",
+    "reactions": 40,
+    "comments": 23,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia"
+  },
+  {
+    "author": "Abdul Hannan Madzlan",
+    "date": "Featured",
+    "tag": "Tutorial",
+    "title": "Huawei Solar (SUN2000) + Shelly Energy Dashboard",
+    "text": "Step-by-step Bahasa Melayu guide for integrating Huawei SUN2000 via Modbus TCP and Shelly Pro 3EM / ProEM-50 into the HA Energy Dashboard.",
+    "reactions": 29,
+    "comments": 16,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia/learning_content/"
+  },
+  {
+    "author": "Nazri Musa",
+    "date": "Recent",
+    "tag": "DIY Server",
+    "title": "Running HA Core on an Old Android Phone",
+    "text": "Using Homedroid + Cloudflare on an old Android phone as a low-power Home Assistant server instead of a Raspberry Pi or Mini PC.",
+    "reactions": 24,
+    "comments": 10,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia"
+  },
+  {
+    "author": "A Jimm Al",
+    "date": "Recent",
+    "tag": "Automotive",
+    "title": "ProtonLink HA Integration",
+    "text": "Open-source integration on GitHub to sync Proton car telemetry (odometer, fuel level, trips, and vehicle location) into Home Assistant.",
+    "reactions": 21,
+    "comments": 8,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia"
+  },
+  {
+    "author": "Akim",
+    "date": "Recent",
+    "tag": "Civic",
+    "title": "Terengganu Drawbridge Road Closure Alerts",
+    "text": "Automated monitoring of Terengganu drawbridge closure announcements with instant Telegram notifications via Home Assistant.",
+    "reactions": 14,
+    "comments": 9,
+    "image": "",
+    "link": "https://www.facebook.com/groups/homeassistantmalaysia"
+  }
+]
