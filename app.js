@@ -6,8 +6,8 @@ const COMMUNITY_PROJECTS = [
     tag: "Energy",
     author: "Salihin Saealal",
     description: "HACS integration for solar & non-solar TNB electricity bill estimation, Time-of-Use tracking, and Energy Dashboard templates.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
+    link: "https://github.com/salihinsaealal/home-assistant-tnb-calculator",
+    linkLabel: "GitHub →"
   },
   {
     name: "Huawei Solar + Shelly Guide",
@@ -89,8 +89,8 @@ const COMMUNITY_PROJECTS = [
     tag: "Climate",
     author: "Wai Keen Woon",
     description: "Unofficial HACS integration (godaikin-ha) bringing Daikin Malaysia smart air conditioners into Home Assistant.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
+    link: "https://github.com/doubleukay/godaikin-ha",
+    linkLabel: "GitHub →"
   },
   {
     name: "Malaysia Weather (MET)",
@@ -127,8 +127,8 @@ const COMMUNITY_PROJECTS = [
     tag: "Automotive",
     author: "A Jimm Al",
     description: "Sync Proton car telemetry — odometer, fuel level, trip history, and vehicle location — directly into Home Assistant.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
+    link: "https://github.com/jimmy93/protonlink-ha",
+    linkLabel: "GitHub →"
   },
   {
     name: "RapidBus Live (GTFS)",
