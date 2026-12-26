@@ -14,16 +14,19 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-icon-wrap" aria-hidden="true">
-          <img src="assets/ha-logo.png" alt="Home Assistant" class="ha-house-img" width="36" height="36" />
-          <img src="assets/my-flag.svg" alt="" class="brand-flag-badge" width="17" height="17" />
-        </span>
-        <span class="brand-stack">
-          <span class="brand-main">Home Assistant <span class="pill-badge">4,050+</span></span>
-          <span class="brand-sub">Malaysia</span>
-        </span>
-      </a>
+      <div class="brand-group">
+        <a href="index.html" class="brand">
+          <span class="brand-icon-wrap" aria-hidden="true">
+            <img src="assets/ha-logo.png" alt="Home Assistant" class="ha-house-img" width="36" height="36" />
+            <img src="assets/my-flag.svg" alt="" class="brand-flag-badge" width="17" height="17" />
+          </span>
+          <span class="brand-stack">
+            <span class="brand-main">Home Assistant</span>
+            <span class="brand-sub">Malaysia</span>
+          </span>
+        </a>
+        <a id="haVersionPill" class="pill-badge" href="https://www.home-assistant.io/latest-release-notes/" target="_blank" rel="noopener" title="Latest version 2026.12.3 released December 19, 2026">2026.12.3</a>
+      </div>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html#community">Community</a>
@@ -180,5 +183,6 @@
       </div>
     </div>
   </footer>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

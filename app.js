@@ -486,3 +486,47 @@ function showTt(idx) {
 
 ttPrev?.addEventListener("click", () => showTt(ttIdx - 1));
 ttNext?.addEventListener("click", () => showTt(ttIdx + 1));
+
+// Live Home Assistant Core version pill in header
+async function loadHaVersion() {
+  const pill = document.getElementById("haVersionPill");
+  if (!pill) return;
+
+  const CACHE_KEY = "ha_latest_version_v1";
+  const cached = sessionStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const { version, title, ts } = JSON.parse(cached);
+      if (Date.now() - ts < 3600 * 1000 && version) {
+        pill.textContent = version;
+        if (title) pill.title = title;
+        return;
+      }
+    } catch {}
+  }
+
+  try {
+    const res = await fetch("https://api.github.com/repos/home-assistant/core/releases/latest");
+    if (!res.ok) return;
+    const data = await res.json();
+    const version = data.tag_name;
+    if (!version) return;
+
+    let title = `Latest version ${version}`;
+    if (data.published_at) {
+      const dateStr = new Date(data.published_at).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+      title = `Latest version ${version} released ${dateStr}`;
+    }
+
+    pill.textContent = version;
+    pill.title = title;
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ version, title, ts: Date.now() }));
+  } catch {}
+}
+
+loadHaVersion();
