@@ -1,12 +1,39 @@
 const COMMUNITY_PROJECTS = [
   // Energy & Utilities
   {
+    name: "myTNB (ha-mytnb)",
+    category: "energy",
+    tag: "Utilities",
+    author: "danieyal",
+    description: "Home Assistant custom integration for Tenaga Nasional (myTNB) electricity accounts and billing.",
+    link: "https://github.com/danieyal/ha-mytnb",
+    linkLabel: "GitHub →"
+  },
+  {
+    name: "MyTNB Smart Meter",
+    category: "energy",
+    tag: "Smart Meter",
+    author: "feiming",
+    description: "Home Assistant integration for tracking TNB smart meter electricity usage and readings.",
+    link: "https://github.com/feiming/homeassistant-MyTNB",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "TNB Calculator",
     category: "energy",
     tag: "Energy",
     author: "Salihin Saealal",
     description: "HACS integration for solar & non-solar TNB electricity bill estimation, Time-of-Use tracking, and Energy Dashboard templates.",
     link: "https://github.com/salihinsaealal/home-assistant-tnb-calculator",
+    linkLabel: "GitHub →"
+  },
+  {
+    name: "SAJ Elekeeper Monitor",
+    category: "energy",
+    tag: "Solar",
+    author: "LowKey88",
+    description: "Home Assistant custom integration for monitoring SAJ Elekeeper solar inverters.",
+    link: "https://github.com/LowKey88/SAJMonitor",
     linkLabel: "GitHub →"
   },
   {
@@ -17,15 +44,6 @@ const COMMUNITY_PROJECTS = [
     description: "Step-by-step Bahasa Melayu tutorial for integrating Huawei SUN2000 (Modbus TCP) and Shelly Pro 3EM into Energy Dashboard.",
     link: "https://www.facebook.com/groups/homeassistantmalaysia/learning_content/",
     linkLabel: "Learning Guide →"
-  },
-  {
-    name: "myTNB (ha-mytnb)",
-    category: "energy",
-    tag: "Utilities",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Custom integration for tracking Tenaga Nasional (myTNB) electricity accounts, usage, and billing.",
-    link: "https://github.com/zubir2k/ha-mytnb",
-    linkLabel: "GitHub →"
   },
   {
     name: "Air Selangor",
@@ -87,7 +105,7 @@ const COMMUNITY_PROJECTS = [
     name: "GO DAIKIN Malaysia",
     category: "climate",
     tag: "Climate",
-    author: "Wai Keen Woon",
+    author: "Wai Keen Woon (doubleukay)",
     description: "Unofficial HACS integration (godaikin-ha) bringing Daikin Malaysia smart air conditioners into Home Assistant.",
     link: "https://github.com/doubleukay/godaikin-ha",
     linkLabel: "GitHub →"
@@ -125,9 +143,18 @@ const COMMUNITY_PROJECTS = [
     name: "ProtonLink HA",
     category: "transport",
     tag: "Automotive",
-    author: "A Jimm Al",
+    author: "A Jimm Al (jimmy93)",
     description: "Sync Proton car telemetry — odometer, fuel level, trip history, and vehicle location — directly into Home Assistant.",
     link: "https://github.com/jimmy93/protonlink-ha",
+    linkLabel: "GitHub →"
+  },
+  {
+    name: "Proton e.MAS",
+    category: "transport",
+    tag: "EV",
+    author: "KaiHongTan",
+    description: "Custom integration for Proton e.MAS electric vehicles — telemetry, remote controls, and iOS Live Activity.",
+    link: "https://github.com/KaiHongTan/proton-emas-home-assistant",
     linkLabel: "GitHub →"
   },
   {
@@ -169,6 +196,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "MySolat",
+    category: "islamic",
+    tag: "Prayer Times",
+    author: "mysolat",
+    description: "MySolat custom component for Malaysian prayer times in Home Assistant.",
+    link: "https://github.com/mysolat/homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Jejak Masjid",
     category: "islamic",
     tag: "Mosques",
@@ -205,6 +241,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "Wirid Dhikr Tracker",
+    category: "islamic",
+    tag: "Islamic",
+    author: "Salihin Saealal",
+    description: "Dhikr statistics from the Wirid Android app in Home Assistant — one device per phone, linked to a person.",
+    link: "https://github.com/salihinsaealal/wirid-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Cari Pasar Malam",
     category: "islamic",
     tag: "Lifestyle",
@@ -224,6 +269,15 @@ const COMMUNITY_PROJECTS = [
   },
 
   // DIY & Hardware
+  {
+    name: "Haismart Laundry Card",
+    category: "diy",
+    tag: "Dashboard Card",
+    author: "kucau0901",
+    description: "Dashboard card for the Haier HWD140 twin washer + dryer laundry centre with safe start, pause, and cancel.",
+    link: "https://github.com/kucau0901/haismart-laundry-card",
+    linkLabel: "GitHub →"
+  },
   {
     name: "Homedroid on Old Android",
     category: "diy",
