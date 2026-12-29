@@ -158,6 +158,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "myKiasuEV",
+    category: "transport",
+    tag: "EV / Android",
+    author: "Anas Othman (anas-ivs)",
+    description: "Android OBD2 app for E-GMP EVs (Kia EV6 / Hyundai Ioniq 5) showing live car & battery data.",
+    link: "https://github.com/anas-ivs/mykiasuev",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "RapidBus Live (GTFS)",
     category: "transport",
     tag: "Transit",
@@ -247,6 +256,15 @@ const COMMUNITY_PROJECTS = [
     author: "Salihin Saealal",
     description: "Dhikr statistics from the Wirid Android app in Home Assistant — one device per phone, linked to a person.",
     link: "https://github.com/salihinsaealal/wirid-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
+    name: "On the way (Grab Tracker)",
+    category: "islamic",
+    tag: "Add-on",
+    author: "Anas Othman (anas-ivs)",
+    description: "Home Assistant add-on to track live Grab food & ride orders via MQTT Discovery and Telegram.",
+    link: "https://github.com/anas-ivs/HA-On-The-Way",
     linkLabel: "GitHub →"
   },
   {
