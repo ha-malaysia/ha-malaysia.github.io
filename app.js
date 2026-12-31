@@ -315,6 +315,15 @@ const COMMUNITY_PROJECTS = [
 
   // DIY & Hardware
   {
+    name: "Evolution API (WhatsApp)",
+    category: "diy",
+    tag: "Messaging",
+    author: "Salihin Saealal",
+    description: "Home Assistant integration for Evolution API to send WhatsApp text, image, audio, and video notifications.",
+    link: "https://github.com/salihinsaealal/evolution-api-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Haismart Laundry Card",
     category: "diy",
     tag: "Dashboard Card",
