@@ -250,6 +250,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "Intervals.icu for HA",
+    category: "islamic",
+    tag: "Fitness",
+    author: "Salihin Saealal",
+    description: "Sync Intervals.icu fitness, form, sleep, next workout, and last ride into Home Assistant with custom cards.",
+    link: "https://github.com/salihinsaealal/intervals-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Wirid Dhikr Tracker",
     category: "islamic",
     tag: "Islamic",
