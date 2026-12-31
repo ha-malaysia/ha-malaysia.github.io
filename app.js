@@ -250,6 +250,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "Maybank Gold & Silver Prices",
+    category: "islamic",
+    tag: "Finance",
+    author: "Salihin Saealal",
+    description: "Track Maybank Malaysia Gold & Silver buy/sell prices (including Islamic MIGA-i) directly in Home Assistant.",
+    link: "https://github.com/salihinsaealal/maybank-gold-silver-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Pace Rider (Xert)",
     category: "islamic",
     tag: "Fitness",
