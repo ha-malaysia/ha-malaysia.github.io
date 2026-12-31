@@ -1,0 +1,78 @@
+name: Submit a Malaysian Project / Integration
+description: Suggest a Malaysian Home Assistant integration, card, add-on, or guide for the community directory.
+title: "Add Project: "
+labels: ["project-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to the **Home Assistant Malaysia** directory! Fill in the details below and an admin will review and add it to the site.
+
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Integration Name
+      description: Short display name shown on the card.
+      placeholder: "e.g. TNB Calculator, ProtonLink HA, Air Selangor"
+    validations:
+      required: true
+
+  - type: input
+    id: project_url
+    attributes:
+      label: GitHub Repository or Guide URL
+      description: Direct GitHub repo link (for integrations/add-ons/cards) or Facebook/blog guide URL.
+      placeholder: "https://github.com/username/repo-name"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Directory Category
+      options:
+        - Energy & Utilities
+        - Weather, Flood & AC
+        - Transport & Auto
+        - Islamic & Lifestyle
+        - DIY & Hardware
+    validations:
+      required: true
+
+  - type: input
+    id: tag
+    attributes:
+      label: Short Tag (1–2 words)
+      placeholder: "e.g. Energy, Climate, Automotive, Add-on, Dashboard Card"
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author / Maintainer Name
+      description: How you'd like to be credited on the card.
+      placeholder: "e.g. Ahmad (ahmad-my)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short Description (1–2 sentences)
+      description: Briefly explain what it does for Home Assistant users in Malaysia.
+      placeholder: "e.g. Custom HACS integration to track..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission Checklist
+      options:
+        - label: This project is publicly accessible (open-source repo or public guide).
+          required: true
+        - label: It works with Home Assistant (integration, add-on, card, ESPHome, or Malaysian smart home tool).
+          required: true
+        - label: It is actively maintained or still working for Malaysian users.
+          required: false
