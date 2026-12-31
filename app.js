@@ -250,6 +250,15 @@ const COMMUNITY_PROJECTS = [
     linkLabel: "GitHub →"
   },
   {
+    name: "Pace Rider (Xert)",
+    category: "islamic",
+    tag: "Fitness",
+    author: "Salihin Saealal",
+    description: "Xert fitness, training load, and pace tracking in Home Assistant with animated cycling dashboard cards.",
+    link: "https://github.com/salihinsaealal/xert-homeassistant",
+    linkLabel: "GitHub →"
+  },
+  {
     name: "Intervals.icu for HA",
     category: "islamic",
     tag: "Fitness",
