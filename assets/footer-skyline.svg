@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <!-- Subtle KL + Smart Home skyline silhouette matching home-assistant.io footer -->
   <g fill="#edf1f7">
     <!-- Left suburban / terrace houses -->
@@ -9,9 +9,9 @@
     <rect x="332" y="84" width="48" height="46" rx="2" />
 
     <!-- KL Tower (Menara KL) -->
-    <path d="M442 130 L446 62 H437 L434 52 L441 44 H455 L462 52 L459 62 H450 L454 130 Z" />
-    <rect x="446.5" y="12" width="3.5" height="32" rx="1" />
-    <circle cx="448.2" cy="40" r="4" />
+    <path d="M442 130 L446 66 H437 L434 56 L441 48 H455 L462 56 L459 66 H450 L454 130 Z" />
+    <rect x="446.8" y="26" width="3" height="22" rx="1" />
+    <circle cx="448.2" cy="44" r="4" />
 
     <!-- Mid-rise smart buildings -->
     <rect x="488" y="68" width="58" height="62" rx="3" />
@@ -20,11 +20,11 @@
 
     <!-- Petronas Twin Towers (KLCC) -->
     <!-- Left Tower -->
-    <path d="M726 130 V58 H731 V44 H736 V32 H739.5 V10 H742.5 V32 H746 V44 H751 V58 H756 V130 Z" />
+    <path d="M726 130 V62 H731 V50 H736 V40 H739.5 V24 H742.5 V40 H746 V50 H751 V62 H756 V130 Z" />
     <!-- Skybridge -->
-    <rect x="754" y="68" width="24" height="6" />
+    <rect x="754" y="72" width="24" height="6" />
     <!-- Right Tower -->
-    <path d="M776 130 V58 H781 V44 H786 V32 H789.5 V10 H792.5 V32 H796 V44 H801 V58 H806 V130 Z" />
+    <path d="M776 130 V62 H781 V50 H786 V40 H789.5 V24 H792.5 V40 H796 V50 H801 V62 H806 V130 Z" />
 
     <!-- Right smart buildings & Malaysian terrace homes -->
     <rect x="832" y="74" width="56" height="56" rx="3" />
