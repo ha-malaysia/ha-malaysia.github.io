@@ -500,6 +500,7 @@ main > section:last-of-type {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   gap: 16px;
+  scroll-margin-top: 84px;
 }
 
 .project-card {
@@ -813,6 +814,64 @@ main > section:last-of-type {
 .expand-wrap {
   margin-top: 24px;
   text-align: center;
+}
+
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pagination-bar[hidden] {
+  display: none;
+}
+
+.page-info {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--color-ha-blue);
+  color: var(--color-link);
+}
+
+.page-btn.active {
+  background: var(--color-link);
+  border-color: var(--color-link);
+  color: #ffffff;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* TT Meetups Polaroid Showcase + Gallery Grid */

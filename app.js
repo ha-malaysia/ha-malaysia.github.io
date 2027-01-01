@@ -19,13 +19,16 @@ const projectSort = document.getElementById("projectSort");
 const projectSearch = document.getElementById("projectSearch");
 const projectsAllLink = document.getElementById("projectsAllLink");
 const projectsCountLabel = document.getElementById("projectsCountLabel");
+const projectsPagination = document.getElementById("projectsPagination");
 
 const isFeaturedMode = projectsGrid?.dataset.mode === "featured";
 const FEATURED_LIMIT = window.innerWidth <= 680 ? 3 : 6;
+const PROJECTS_PER_PAGE = 9;
 
 let allProjects = [];
 let activeCategory = "all";
 let activeSort = "stars";
+let currentPage = 1;
 
 function sortProjects(items, sortMode) {
   const list = [...items];
@@ -150,15 +153,80 @@ function renderProjects() {
     empty.className = "muted-note";
     empty.textContent = "No matching Malaysian integrations or projects found.";
     projectsGrid.append(empty);
+    if (projectsPagination) projectsPagination.hidden = true;
     return;
   }
 
-  const visibleItems = isFeaturedMode ? sorted.slice(0, FEATURED_LIMIT) : sorted;
+  let visibleItems;
+  if (isFeaturedMode) {
+    visibleItems = sorted.slice(0, FEATURED_LIMIT);
+  } else {
+    const totalPages = Math.max(1, Math.ceil(sorted.length / PROJECTS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const startIdx = (currentPage - 1) * PROJECTS_PER_PAGE;
+    visibleItems = sorted.slice(startIdx, startIdx + PROJECTS_PER_PAGE);
+    renderPagination(sorted.length, totalPages, startIdx);
+  }
+
   const fragment = document.createDocumentFragment();
   visibleItems.forEach((project) => {
     fragment.append(buildProjectCard(project));
   });
   projectsGrid.append(fragment);
+}
+
+function renderPagination(totalItems, totalPages, startIdx) {
+  if (!projectsPagination) return;
+  if (totalPages <= 1) {
+    projectsPagination.hidden = true;
+    projectsPagination.innerHTML = "";
+    return;
+  }
+
+  projectsPagination.hidden = false;
+  projectsPagination.innerHTML = "";
+
+  const endIdx = Math.min(startIdx + PROJECTS_PER_PAGE, totalItems);
+  const info = document.createElement("span");
+  info.className = "page-info";
+  info.textContent = `Showing ${startIdx + 1}–${endIdx} of ${totalItems} projects`;
+
+  const btns = document.createElement("div");
+  btns.className = "page-buttons";
+
+  const goToPage = (page) => {
+    currentPage = page;
+    renderProjects();
+    projectsGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "page-btn";
+  prev.textContent = "← Prev";
+  prev.disabled = currentPage <= 1;
+  prev.addEventListener("click", () => goToPage(currentPage - 1));
+  btns.append(prev);
+
+  for (let p = 1; p <= totalPages; p++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = p === currentPage ? "page-btn active" : "page-btn";
+    btn.textContent = String(p);
+    if (p === currentPage) btn.setAttribute("aria-current", "page");
+    btn.addEventListener("click", () => goToPage(p));
+    btns.append(btn);
+  }
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "page-btn";
+  next.textContent = "Next →";
+  next.disabled = currentPage >= totalPages;
+  next.addEventListener("click", () => goToPage(currentPage + 1));
+  btns.append(next);
+
+  projectsPagination.append(info, btns);
 }
 
 async function loadProjectsDirectory() {
@@ -207,6 +275,7 @@ projectFilters?.addEventListener("click", (e) => {
   projectFilters.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
   btn.classList.add("active");
   activeCategory = btn.dataset.filter || "all";
+  currentPage = 1;
   renderProjects();
 });
 
@@ -216,10 +285,14 @@ projectSort?.addEventListener("click", (e) => {
   projectSort.querySelectorAll(".sort-chip").forEach((c) => c.classList.remove("active"));
   btn.classList.add("active");
   activeSort = btn.dataset.sort || "stars";
+  currentPage = 1;
   renderProjects();
 });
 
-projectSearch?.addEventListener("input", renderProjects);
+projectSearch?.addEventListener("input", () => {
+  currentPage = 1;
+  renderProjects();
+});
 
 loadProjectsDirectory();
 
