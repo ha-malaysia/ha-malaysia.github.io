@@ -1083,6 +1083,10 @@ main > section:last-of-type {
   background: linear-gradient(180deg, var(--color-surface-light) 0%, #ffffff 100%);
 }
 
+.footer-from-page .footer-skyline-wrap {
+  background: linear-gradient(180deg, var(--color-page) 0%, #ffffff 100%);
+}
+
 .footer-skyline {
   width: 100%;
   height: 110px;
