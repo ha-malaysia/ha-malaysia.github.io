@@ -542,6 +542,10 @@ main > section:last-of-type {
   color: var(--color-text-muted);
   font-size: 0.91rem;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-meta {

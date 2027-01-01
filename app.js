@@ -1,7 +1,7 @@
 const PROJECTS_FEED_URL =
   "https://raw.githubusercontent.com/ha-malaysia/community-projects/main/projects.json";
 const PROJECTS_CACHE_KEY = "ha_my_projects_v1";
-const PROJECTS_CACHE_TTL_MS = 10 * 60 * 1000;
+const PROJECTS_CACHE_TTL_MS = 2 * 60 * 1000;
 
 function safeHttpsUrl(rawUrl) {
   if (typeof rawUrl !== "string") return null;
