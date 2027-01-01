@@ -705,6 +705,8 @@ main > section:last-of-type {
 
 .badge-preview-stage img {
   max-width: 100%;
+  max-height: 62px;
+  width: auto;
   height: auto;
   display: block;
 }
