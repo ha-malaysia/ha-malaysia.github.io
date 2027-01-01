@@ -1154,9 +1154,8 @@ main > section:last-of-type {
 
 .footer-skyline {
   width: 100%;
-  height: 110px;
-  object-fit: cover;
-  object-position: bottom center;
+  height: auto;
+  max-height: 130px;
   display: block;
 }
 
@@ -1254,7 +1253,8 @@ main > section:last-of-type {
     gap: 24px;
   }
   .footer-skyline {
-    height: 78px;
+    height: auto;
+    min-height: 68px;
   }
 }
 
