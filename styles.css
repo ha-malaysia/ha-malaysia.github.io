@@ -1146,6 +1146,35 @@ a:hover {
   color: var(--color-ink-muted);
 }
 
+.sponsor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 46, 62, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sponsor-pill:hover {
+  text-decoration: none;
+  border-color: var(--color-link);
+  box-shadow: 0 4px 12px rgba(0, 127, 168, 0.1);
+}
+
+.sponsor-pill img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
 @media (max-width: 760px) {
   .footer-grid {
     grid-template-columns: 1fr;
