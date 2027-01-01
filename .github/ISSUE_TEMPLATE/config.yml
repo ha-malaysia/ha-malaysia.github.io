@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Submit a Malaysian Project / Integration
+    url: https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml
+    about: Add your Home Assistant integration, add-on, card, or guide to the community directory on home-assistant.my.

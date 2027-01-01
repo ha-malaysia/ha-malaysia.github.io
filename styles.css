@@ -554,6 +554,243 @@ a:hover {
   white-space: nowrap;
 }
 
+.project-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #8a5a00;
+  background: #fff6db;
+  border: 1px solid #f5dfa2;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter-bar .filter-row {
+  margin-bottom: 0;
+}
+
+.sort-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.sort-chip {
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: "Figtree", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sort-chip:hover {
+  color: var(--color-ink);
+}
+
+.sort-chip.active {
+  background: var(--color-icon-bg);
+  color: var(--color-link);
+}
+
+.directory-footer-note {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.directory-footer-note a {
+  font-weight: 600;
+}
+
+/* MakaKami-style Repository Badge Widget (projects.html) */
+.badge-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 32px;
+  align-items: start;
+  box-shadow: 0 4px 16px rgba(0, 46, 62, 0.05);
+}
+
+.badge-left,
+.badge-right {
+  min-width: 0;
+}
+
+.badge-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge-trophy {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.badge-title-row h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--color-ink);
+}
+
+.badge-lead {
+  margin: 0 0 18px;
+  font-size: 0.93rem;
+  color: var(--color-text-muted);
+}
+
+.badge-lead code {
+  background: var(--color-surface-light);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.86em;
+  color: var(--color-ink);
+}
+
+.badge-preview-stage {
+  border-radius: 12px;
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 98px;
+  border: 1px solid var(--color-border);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.badge-preview-stage.is-light {
+  background: #f6f8fa;
+}
+
+.badge-preview-stage.is-dark {
+  background: #0d1117;
+  border-color: #30363d;
+}
+
+.badge-preview-stage img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.badge-hint {
+  margin: 8px 0 18px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.badge-controls-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.badge-control-label {
+  display: block;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+
+.badge-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.badge-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.badge-radio input[type="radio"] {
+  accent-color: var(--color-ha-blue);
+  cursor: pointer;
+}
+
+.badge-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.badge-code-lang {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.badge-code-block {
+  margin: 0 0 16px;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.badge-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .badge-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 22px;
+  }
+}
+
 .post-image {
   width: 100%;
   border-radius: 8px;
@@ -682,7 +919,14 @@ a:hover {
   display: inline-block;
   font-size: 0.88rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.section-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  line-height: 1.15;
+  color: var(--color-ink);
 }
 
 .meetup-grid {

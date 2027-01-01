@@ -1,423 +1,355 @@
-const COMMUNITY_PROJECTS = [
-  // Energy & Utilities
-  {
-    name: "myTNB (ha-mytnb)",
-    category: "energy",
-    tag: "Utilities",
-    author: "danieyal",
-    description: "Home Assistant custom integration for Tenaga Nasional (myTNB) electricity accounts and billing.",
-    link: "https://github.com/danieyal/ha-mytnb",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "MyTNB Smart Meter",
-    category: "energy",
-    tag: "Smart Meter",
-    author: "feiming",
-    description: "Home Assistant integration for tracking TNB smart meter electricity usage and readings.",
-    link: "https://github.com/feiming/homeassistant-MyTNB",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "TNB Calculator",
-    category: "energy",
-    tag: "Energy",
-    author: "Salihin Saealal",
-    description: "HACS integration for solar & non-solar TNB electricity bill estimation, Time-of-Use tracking, and Energy Dashboard templates.",
-    link: "https://github.com/salihinsaealal/home-assistant-tnb-calculator",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "SAJ Elekeeper Monitor",
-    category: "energy",
-    tag: "Solar",
-    author: "LowKey88",
-    description: "Home Assistant custom integration for monitoring SAJ Elekeeper solar inverters.",
-    link: "https://github.com/LowKey88/SAJMonitor",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Huawei Solar + Shelly Guide",
-    category: "energy",
-    tag: "Solar Guide",
-    author: "Abdul Hannan Madzlan",
-    description: "Step-by-step Bahasa Melayu tutorial for integrating Huawei SUN2000 (Modbus TCP) and Shelly Pro 3EM into Energy Dashboard.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia/learning_content/",
-    linkLabel: "Learning Guide →"
-  },
-  {
-    name: "Air Selangor",
-    category: "energy",
-    tag: "Water",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Track water bills, usage history, current balance, and payments for every account linked to your Air Selangor login.",
-    link: "https://github.com/zubir2k/homeassistant-airselangor",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "PAIP (Air Pahang)",
-    category: "energy",
-    tag: "Water",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Unofficial Home Assistant integration for Pengurusan Air Pahang Berhad (PAIP) water accounts and bills.",
-    link: "https://github.com/zubir2k/homeassistant-paip",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "IWK (Indah Water)",
-    category: "energy",
-    tag: "Utilities",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Track Indah Water Konsortium sewerage accounts: amount due, bills, payment history, and bill PDFs.",
-    link: "https://github.com/zubir2k/homeassistant-iwk",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "SPFM (Sunway Property)",
-    category: "energy",
-    tag: "Property",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Custom integration for the Sunway Property Facility Management (SPFM) Selfcare portal.",
-    link: "https://github.com/zubir2k/homeassistant-spfm",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Gas Renew (LPG Tracker)",
-    category: "energy",
-    tag: "Utilities",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Track LPG cooking gas cylinder replacement dates and estimate remaining days before running empty.",
-    link: "https://github.com/zubir2k/homeassistant-gasrenew",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "MyFuelPrice (data.gov.my)",
-    category: "energy",
-    tag: "Fuel",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Weekly official Malaysian retail fuel prices (RON95, RON97, Diesel) pulled from data.gov.my.",
-    link: "https://github.com/zubir2k/homeassistant-myfuelprice",
-    linkLabel: "GitHub →"
-  },
+const PROJECTS_FEED_URL =
+  "https://raw.githubusercontent.com/ha-malaysia/community-projects/main/projects.json";
+const PROJECTS_CACHE_KEY = "ha_my_projects_v1";
+const PROJECTS_CACHE_TTL_MS = 10 * 60 * 1000;
 
-  // Weather, Flood & AC
-  {
-    name: "GO DAIKIN Malaysia",
-    category: "climate",
-    tag: "Climate",
-    author: "Wai Keen Woon (doubleukay)",
-    description: "Unofficial HACS integration (godaikin-ha) bringing Daikin Malaysia smart air conditioners into Home Assistant.",
-    link: "https://github.com/doubleukay/godaikin-ha",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Malaysia Weather (MET)",
-    category: "climate",
-    tag: "Weather",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Live weather forecasts and rain/storm alerts sourced from the Malaysian Meteorological Department (METMalaysia).",
-    link: "https://github.com/zubir2k/homeassistant-malaysiaweather",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Malaysia Air Quality (APIMS)",
-    category: "climate",
-    tag: "Air Quality",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Air Pollutant Index (API / IPU) readings from the Department of Environment Malaysia's APIMS network.",
-    link: "https://github.com/zubir2k/homeassistant-malaysiaairquality",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "ARUS Flood Outlook",
-    category: "climate",
-    tag: "Flood & Warnings",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Malaysian flood risk forecasting, active JKM InfoBencana relief centers (PPS), and METMalaysia warnings with map card.",
-    link: "https://github.com/zubir2k/homeassistant-arus",
-    linkLabel: "GitHub →"
-  },
+function safeHttpsUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === "https:") return parsed.href;
+  } catch {}
+  return null;
+}
 
-  // Transport & Auto
-  {
-    name: "ProtonLink HA",
-    category: "transport",
-    tag: "Automotive",
-    author: "A Jimm Al (jimmy93)",
-    description: "Sync Proton car telemetry — odometer, fuel level, trip history, and vehicle location — directly into Home Assistant.",
-    link: "https://github.com/jimmy93/protonlink-ha",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Proton e.MAS",
-    category: "transport",
-    tag: "EV",
-    author: "KaiHongTan",
-    description: "Custom integration for Proton e.MAS electric vehicles — telemetry, remote controls, and iOS Live Activity.",
-    link: "https://github.com/KaiHongTan/proton-emas-home-assistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "myKiasuEV",
-    category: "transport",
-    tag: "EV / Android",
-    author: "Anas Othman (anas-ivs)",
-    description: "Android OBD2 app for E-GMP EVs (Kia EV6 / Hyundai Ioniq 5) showing live car & battery data.",
-    link: "https://github.com/anas-ivs/mykiasuev",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "RapidBus Live (GTFS)",
-    category: "transport",
-    tag: "Transit",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Live RapidKL, MRT Feeder, and Rapid Penang bus positions from the official Data.gov.my GTFS Realtime API.",
-    link: "https://github.com/zubir2k/homeassistant-rapidbus",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Terengganu Drawbridge Alerts",
-    category: "transport",
-    tag: "Civic",
-    author: "Akim",
-    description: "Automated monitoring of Terengganu drawbridge road closure announcements with instant Telegram alerts.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
-  },
+// Malaysian Community Projects Directory (powers both index.html and projects.html)
+const projectsGrid = document.getElementById("projectsGrid");
+const projectFilters = document.getElementById("projectFilters");
+const projectSort = document.getElementById("projectSort");
+const projectSearch = document.getElementById("projectSearch");
+const projectsAllLink = document.getElementById("projectsAllLink");
+const projectsCountLabel = document.getElementById("projectsCountLabel");
 
-  // Islamic & Lifestyle
-  {
-    name: "eSolat GPS Prayer Times",
-    category: "islamic",
-    tag: "Prayer Times",
-    author: "Zubir Jamal (zubir2k)",
-    description: "GPS-based prayer times using official JAKIM data in Malaysia and Aladhan calculations worldwide.",
-    link: "https://github.com/zubir2k/homeassistant-esolatgps",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "eSolat Takwim (Zone)",
-    category: "islamic",
-    tag: "Prayer Times",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Official JAKIM Malaysia Islamic calendar and prayer times by zone code (e.g. SGR01, WLP01).",
-    link: "https://github.com/zubir2k/homeassistant-esolattakwim",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "MySolat",
-    category: "islamic",
-    tag: "Prayer Times",
-    author: "mysolat",
-    description: "MySolat custom component for Malaysian prayer times in Home Assistant.",
-    link: "https://github.com/mysolat/homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Jejak Masjid",
-    category: "islamic",
-    tag: "Mosques",
-    author: "Zubir Jamal & Loqman Hakim",
-    description: "Discover nearby mosques, suraus, and madrasahs for family members and your Home zone with map card.",
-    link: "https://github.com/zubir2k/homeassistant-jejakmasjid",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Sedekah.je",
-    category: "islamic",
-    tag: "Community",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Discover nearby mosques, suraus, and charity DuitNow QR codes with Friday Sedekah Jumaat reminders.",
-    link: "https://github.com/zubir2k/homeassistant-sedekahje",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Daily Hadith & Mutiara Hadith",
-    category: "islamic",
-    tag: "Islamic",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Daily Hadiths from Sunnah.com and JAKIM Mutiara Hadith for dashboards and notifications.",
-    link: "https://github.com/zubir2k/homeassistant-dailyhadith",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "GetDoa",
-    category: "islamic",
-    tag: "Islamic",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Bilingual daily Islamic supplications (Doa) integration for Home Assistant.",
-    link: "https://github.com/zubir2k/homeassistant-getdoa",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Maybank Gold & Silver Prices",
-    category: "islamic",
-    tag: "Finance",
-    author: "Salihin Saealal",
-    description: "Track Maybank Malaysia Gold & Silver buy/sell prices (including Islamic MIGA-i) directly in Home Assistant.",
-    link: "https://github.com/salihinsaealal/maybank-gold-silver-homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Pace Rider (Xert)",
-    category: "islamic",
-    tag: "Fitness",
-    author: "Salihin Saealal",
-    description: "Xert fitness, training load, and pace tracking in Home Assistant with animated cycling dashboard cards.",
-    link: "https://github.com/salihinsaealal/xert-homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Intervals.icu for HA",
-    category: "islamic",
-    tag: "Fitness",
-    author: "Salihin Saealal",
-    description: "Sync Intervals.icu fitness, form, sleep, next workout, and last ride into Home Assistant with custom cards.",
-    link: "https://github.com/salihinsaealal/intervals-homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Wirid Dhikr Tracker",
-    category: "islamic",
-    tag: "Islamic",
-    author: "Salihin Saealal",
-    description: "Dhikr statistics from the Wirid Android app in Home Assistant — one device per phone, linked to a person.",
-    link: "https://github.com/salihinsaealal/wirid-homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "On the way (Grab Tracker)",
-    category: "islamic",
-    tag: "Add-on",
-    author: "Anas Othman (anas-ivs)",
-    description: "Home Assistant add-on to track live Grab food & ride orders via MQTT Discovery and Telegram.",
-    link: "https://github.com/anas-ivs/HA-On-The-Way",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Cari Pasar Malam",
-    category: "islamic",
-    tag: "Lifestyle",
-    author: "Zubir Jamal (zubir2k)",
-    description: "Find nearby night markets (pasar malam) across Malaysia by day of week and distance.",
-    link: "https://github.com/zubir2k/homeassistant-caripasarmalam",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Cari Makan Halal (JAKIM)",
-    category: "islamic",
-    tag: "Halal Food",
-    author: "Zubir Jamal (zubir2k)",
-    description: "JAKIM-certified halal food directory integration for Malaysia in Home Assistant.",
-    link: "https://github.com/zubir2k/homeassistant-carimakanhalal",
-    linkLabel: "GitHub →"
-  },
+const isFeaturedMode = projectsGrid?.dataset.mode === "featured";
+const FEATURED_LIMIT = window.innerWidth <= 680 ? 3 : 6;
 
-  // DIY & Hardware
-  {
-    name: "Evolution API (WhatsApp)",
-    category: "diy",
-    tag: "Messaging",
-    author: "Salihin Saealal",
-    description: "Home Assistant integration for Evolution API to send WhatsApp text, image, audio, and video notifications.",
-    link: "https://github.com/salihinsaealal/evolution-api-homeassistant",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Haismart Laundry Card",
-    category: "diy",
-    tag: "Dashboard Card",
-    author: "kucau0901",
-    description: "Dashboard card for the Haier HWD140 twin washer + dryer laundry centre with safe start, pause, and cancel.",
-    link: "https://github.com/kucau0901/haismart-laundry-card",
-    linkLabel: "GitHub →"
-  },
-  {
-    name: "Homedroid on Old Android",
-    category: "diy",
-    tag: "DIY Server",
-    author: "Nazri Musa",
-    description: "Repurposing an old Android phone with HA Core + Cloudflare instead of buying a Raspberry Pi or Mini PC.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
-  },
-  {
-    name: "OpenHASP & ESPHome Builds",
-    category: "diy",
-    tag: "Hardware",
-    author: "Abu Ubaidah, NiezarmSan & East Hulk",
-    description: "Custom touch panels, IR hand-gesture lighting, and long-running ESPHome aquarium & home sensors.",
-    link: "https://www.facebook.com/groups/homeassistantmalaysia",
-    linkLabel: "View in Group →"
-  }
-];
-
-const grid = document.getElementById("projectsGrid");
-const filters = document.getElementById("projectFilters");
-const searchInput = document.getElementById("projectSearch");
-const expandWrap = document.getElementById("projectsExpandWrap");
-const expandBtn = document.getElementById("projectsExpandBtn");
-const INITIAL_ALL_LIMIT = window.innerWidth <= 680 ? 3 : 6;
+let allProjects = [];
 let activeCategory = "all";
-let isExpanded = false;
+let activeSort = "stars";
+
+function sortProjects(items, sortMode) {
+  const list = [...items];
+  if (sortMode === "recent") {
+    list.sort((a, b) => {
+      const dateCmp = String(b.added_at || "").localeCompare(String(a.added_at || ""));
+      if (dateCmp !== 0) return dateCmp;
+      const pushCmp = String(b.last_pushed || "").localeCompare(String(a.last_pushed || ""));
+      if (pushCmp !== 0) return pushCmp;
+      return (b.stars ?? -1) - (a.stars ?? -1);
+    });
+    return list;
+  }
+  if (sortMode === "alpha") {
+    list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" }));
+    return list;
+  }
+  // Default: Most Stars
+  list.sort((a, b) => {
+    const starDiff = (b.stars ?? -1) - (a.stars ?? -1);
+    if (starDiff !== 0) return starDiff;
+    const dateCmp = String(b.added_at || "").localeCompare(String(a.added_at || ""));
+    if (dateCmp !== 0) return dateCmp;
+    return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
+  });
+  return list;
+}
+
+function buildProjectCard(project) {
+  const card = document.createElement("article");
+  card.className = "project-card";
+
+  const top = document.createElement("div");
+  top.className = "project-top";
+
+  const title = document.createElement("h3");
+  title.textContent = project.name || "Untitled Project";
+
+  const tag = document.createElement("span");
+  tag.className = "project-tag";
+  tag.textContent = project.tag || "Community";
+
+  top.append(title, tag);
+  card.append(top);
+
+  const desc = document.createElement("p");
+  desc.textContent = project.description || "";
+  card.append(desc);
+
+  const meta = document.createElement("div");
+  meta.className = "project-meta";
+
+  const authorSpan = document.createElement("span");
+  authorSpan.textContent = "By ";
+  const authorStrong = document.createElement("strong");
+  authorStrong.textContent = project.author || "Community Member";
+  authorSpan.append(authorStrong);
+  meta.append(authorSpan);
+
+  const metaRight = document.createElement("div");
+  metaRight.className = "project-meta-right";
+
+  if (typeof project.stars === "number") {
+    const starPill = document.createElement("span");
+    starPill.className = "star-pill";
+    starPill.title = `${project.stars} GitHub stars`;
+    starPill.textContent = `★ ${project.stars}`;
+    metaRight.append(starPill);
+  }
+
+  const safeHref = safeHttpsUrl(project.link);
+  if (safeHref) {
+    const link = document.createElement("a");
+    link.href = safeHref;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = project.linkLabel || "View →";
+    metaRight.append(link);
+  }
+
+  meta.append(metaRight);
+  card.append(meta);
+  return card;
+}
 
 function renderProjects() {
-  const q = (searchInput?.value || "").trim().toLowerCase();
-  const items = COMMUNITY_PROJECTS.filter(p => {
+  if (!projectsGrid) return;
+
+  const q = (projectSearch?.value || "").trim().toLowerCase();
+  const filtered = allProjects.filter((p) => {
     const catMatch = activeCategory === "all" || p.category === activeCategory;
-    const textMatch = !q || `${p.name} ${p.tag} ${p.author} ${p.description}`.toLowerCase().includes(q);
+    const textMatch =
+      !q ||
+      `${p.name || ""} ${p.tag || ""} ${p.author || ""} ${p.description || ""}`
+        .toLowerCase()
+        .includes(q);
     return catMatch && textMatch;
   });
 
-  if (items.length === 0) {
-    grid.innerHTML = `<p class="muted-note">No matching Malaysian integrations or projects found.</p>`;
-    if (expandWrap) expandWrap.hidden = true;
+  const sorted = sortProjects(filtered, activeSort);
+
+  if (projectsAllLink) {
+    const total = allProjects.length;
+    projectsAllLink.textContent =
+      total > 0 ? `Show all ${total} projects →` : "Show all projects →";
+  }
+
+  if (projectsCountLabel && !isFeaturedMode) {
+    const total = allProjects.length;
+    const showing = sorted.length;
+    if (total > 0) {
+      projectsCountLabel.textContent =
+        showing === total
+          ? `${total} open-source integrations, utilities, cards, and guides built by Malaysians for Malaysian homes.`
+          : `Showing ${showing} of ${total} Malaysian Home Assistant projects.`;
+    }
+  }
+
+  projectsGrid.innerHTML = "";
+  if (sorted.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "muted-note";
+    empty.textContent = "No matching Malaysian integrations or projects found.";
+    projectsGrid.append(empty);
     return;
   }
 
-  const shouldCollapse = activeCategory === "all" && !q && items.length > INITIAL_ALL_LIMIT;
-  const visibleItems = shouldCollapse && !isExpanded ? items.slice(0, INITIAL_ALL_LIMIT) : items;
-
-  if (expandWrap && expandBtn) {
-    expandWrap.hidden = !shouldCollapse;
-    expandBtn.textContent = isExpanded
-      ? "Show fewer projects"
-      : `Show all ${items.length} projects`;
-  }
-
-  grid.innerHTML = visibleItems.map(p => `
-    <article class="project-card">
-      <div class="project-top">
-        <h3>${p.name}</h3>
-        <span class="project-tag">${p.tag}</span>
-      </div>
-      <p>${p.description}</p>
-      <div class="project-meta">
-        <span>By <strong>${p.author}</strong></span>
-        <a href="${p.link}" target="_blank" rel="noopener">${p.linkLabel}</a>
-      </div>
-    </article>
-  `).join("");
+  const visibleItems = isFeaturedMode ? sorted.slice(0, FEATURED_LIMIT) : sorted;
+  const fragment = document.createDocumentFragment();
+  visibleItems.forEach((project) => {
+    fragment.append(buildProjectCard(project));
+  });
+  projectsGrid.append(fragment);
 }
 
-expandBtn?.addEventListener("click", () => {
-  isExpanded = !isExpanded;
-  renderProjects();
-});
+async function loadProjectsDirectory() {
+  if (!projectsGrid) return;
 
-filters.addEventListener("click", (e) => {
+  const cachedRaw = sessionStorage.getItem(PROJECTS_CACHE_KEY);
+  if (cachedRaw) {
+    try {
+      const cached = JSON.parse(cachedRaw);
+      if (Date.now() - cached.ts < PROJECTS_CACHE_TTL_MS && Array.isArray(cached.projects)) {
+        allProjects = cached.projects;
+        renderProjects();
+        return;
+      }
+    } catch {}
+  }
+
+  try {
+    const res = await fetch(PROJECTS_FEED_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    const list = Array.isArray(payload) ? payload : payload?.projects;
+    if (!Array.isArray(list)) throw new Error("Unexpected projects.json format");
+
+    allProjects = list;
+    try {
+      sessionStorage.setItem(
+        PROJECTS_CACHE_KEY,
+        JSON.stringify({ ts: Date.now(), projects: list })
+      );
+    } catch {}
+    renderProjects();
+  } catch (err) {
+    projectsGrid.innerHTML = "";
+    const msg = document.createElement("p");
+    msg.className = "muted-note";
+    msg.textContent =
+      "Could not load the Malaysian projects directory right now. Please refresh or browse ha-malaysia/community-projects on GitHub.";
+    projectsGrid.append(msg);
+  }
+}
+
+projectFilters?.addEventListener("click", (e) => {
   const btn = e.target.closest(".filter-chip");
   if (!btn) return;
-  document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+  projectFilters.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
   btn.classList.add("active");
-  activeCategory = btn.dataset.filter;
-  isExpanded = false;
+  activeCategory = btn.dataset.filter || "all";
   renderProjects();
 });
 
-searchInput?.addEventListener("input", renderProjects);
+projectSort?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".sort-chip");
+  if (!btn) return;
+  projectSort.querySelectorAll(".sort-chip").forEach((c) => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeSort = btn.dataset.sort || "stars";
+  renderProjects();
+});
 
-renderProjects();
+projectSearch?.addEventListener("input", renderProjects);
+
+loadProjectsDirectory();
+
+// Interactive Badge Embed Widget on projects.html
+function initBadgeCustomizer() {
+  const codeOut = document.getElementById("badgeCodeOutput");
+  const previewImg = document.getElementById("badgePreviewImg");
+  const previewStage = document.getElementById("badgePreviewStage");
+  const previewHint = document.getElementById("badgePreviewHint");
+  const copyBtn = document.getElementById("badgeCopyBtn");
+  const styleGroup = document.getElementById("badgeStyleGroup");
+  const themeGroup = document.getElementById("badgeThemeGroup");
+
+  if (!codeOut || !previewImg || !previewStage) return;
+
+  const ASSETS = {
+    pill: {
+      light: "https://home-assistant.my/badge/featured-light.svg",
+      dark: "https://home-assistant.my/badge/featured-dark.svg",
+      localLight: "badge/featured-light.svg",
+      localDark: "badge/featured-dark.svg",
+      alt: "Featured on Home Assistant Malaysia",
+      width: "236",
+    },
+    wordmark: {
+      light: "https://home-assistant.my/badge/ha-malaysia.png",
+      dark: "https://home-assistant.my/badge/ha-malaysia-dark.png",
+      localLight: "badge/ha-malaysia.png",
+      localDark: "badge/ha-malaysia-dark.png",
+      alt: "Home Assistant Malaysia",
+      width: "220",
+    },
+  };
+
+  function getSelected(name, fallback) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? checked.value : fallback;
+  }
+
+  function buildSnippet(style, theme) {
+    const asset = ASSETS[style] || ASSETS.pill;
+    const href = "https://home-assistant.my/projects.html";
+    if (theme === "light") {
+      return [
+        `<a href="${href}">`,
+        `  <img`,
+        `    alt="${asset.alt}"`,
+        `    src="${asset.light}"`,
+        `    width="${asset.width}">`,
+        `</a>`,
+      ].join("\n");
+    }
+    if (theme === "dark") {
+      return [
+        `<a href="${href}">`,
+        `  <img`,
+        `    alt="${asset.alt}"`,
+        `    src="${asset.dark}"`,
+        `    width="${asset.width}">`,
+        `</a>`,
+      ].join("\n");
+    }
+    return [
+      `<a href="${href}">`,
+      `  <picture>`,
+      `    <source media="(prefers-color-scheme: dark)"`,
+      `      srcset="${asset.dark}">`,
+      `    <source media="(prefers-color-scheme: light)"`,
+      `      srcset="${asset.light}">`,
+      `    <img alt="${asset.alt}"`,
+      `      src="${asset.light}" width="${asset.width}">`,
+      `  </picture>`,
+      `</a>`,
+    ].join("\n");
+  }
+
+  function updateBadgeWidget() {
+    const style = getSelected("badgeStyle", "pill");
+    const theme = getSelected("badgeTheme", "auto");
+    const asset = ASSETS[style] || ASSETS.pill;
+
+    const isDark = theme === "dark";
+    previewStage.classList.toggle("is-dark", isDark);
+    previewStage.classList.toggle("is-light", !isDark);
+
+    previewImg.src = isDark ? asset.localDark : asset.localLight;
+    previewImg.alt = asset.alt;
+    previewImg.style.width = `${asset.width}px`;
+
+    if (previewHint) {
+      if (theme === "auto") {
+        previewHint.textContent = "Adapts automatically to GitHub Light & Dark mode.";
+      } else if (theme === "dark") {
+        previewHint.textContent = "Dark badge preview on a dark surface.";
+      } else {
+        previewHint.textContent = "Light badge preview on a light surface.";
+      }
+    }
+
+    codeOut.textContent = buildSnippet(style, theme);
+  }
+
+  styleGroup?.addEventListener("change", updateBadgeWidget);
+  themeGroup?.addEventListener("change", updateBadgeWidget);
+
+  copyBtn?.addEventListener("click", async () => {
+    const snippet = codeOut.textContent || "";
+    try {
+      await navigator.clipboard.writeText(snippet);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = snippet;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const prev = copyBtn.textContent;
+    copyBtn.textContent = "✓ Copied!";
+    setTimeout(() => {
+      copyBtn.textContent = prev;
+    }, 1800);
+  });
+
+  updateBadgeWidget();
+}
+
+initBadgeCustomizer();
 
 // Dynamic Trending Highlights from posts.json (safe DOM creation with textContent)
 async function loadTrendingPosts() {
@@ -491,9 +423,10 @@ async function loadTrendingPosts() {
       authorSpan.append(strong);
       meta.append(authorSpan);
 
-      if (post.link) {
+      const safeLink = safeHttpsUrl(post.link);
+      if (safeLink) {
         const link = document.createElement("a");
-        link.href = post.link;
+        link.href = safeLink;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "View on FB →";
@@ -521,7 +454,7 @@ const TT_PHOTOS = [
   { src: "assets/tt/tt-2024-10-1.jpg", caption: "Overnight TT @ Yusof Bistro — Oct 2024" },
   { src: "assets/tt/tt-2023-06-1.jpg", caption: "Mid-Year TT — Jun 2023" },
   { src: "assets/tt/tt-2023-01-1.jpg", caption: "TT Pembukaan — Jan 2023" },
-  { src: "assets/tt/tt-2022-08-1.jpg", caption: "First Group TT — Aug 2022" }
+  { src: "assets/tt/tt-2022-08-1.jpg", caption: "First Group TT — Aug 2022" },
 ];
 
 const ttImg = document.getElementById("ttImg");
@@ -572,7 +505,7 @@ async function loadHaVersion() {
         year: "numeric",
         month: "long",
         day: "numeric",
-        timeZone: "UTC"
+        timeZone: "UTC",
       });
       title = `Latest version ${version} released ${dateStr}`;
     }

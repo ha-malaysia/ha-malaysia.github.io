@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="site-header">
@@ -183,24 +183,33 @@
           </div>
           <div class="project-controls">
             <input id="projectSearch" type="search" class="search-input" placeholder="Search TNB, Daikin, Proton, Air Selangor..." aria-label="Search Malaysian projects" />
-            <a href="https://github.com/ha-malaysia/home-assistant.my/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-subtle">
+            <a href="https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-subtle">
               + Submit Project
             </a>
           </div>
         </div>
 
-        <div class="filter-row" id="projectFilters">
-          <button class="filter-chip active" data-filter="all">All</button>
-          <button class="filter-chip" data-filter="energy">Energy &amp; Utilities</button>
-          <button class="filter-chip" data-filter="climate">Weather, Flood &amp; AC</button>
-          <button class="filter-chip" data-filter="transport">Transport &amp; Auto</button>
-          <button class="filter-chip" data-filter="islamic">Islamic &amp; Lifestyle</button>
-          <button class="filter-chip" data-filter="diy">DIY &amp; Hardware</button>
+        <div class="filter-bar">
+          <div class="filter-row" id="projectFilters">
+            <button class="filter-chip active" data-filter="all" type="button">All</button>
+            <button class="filter-chip" data-filter="energy" type="button">Energy &amp; Utilities</button>
+            <button class="filter-chip" data-filter="climate" type="button">Weather, Flood &amp; AC</button>
+            <button class="filter-chip" data-filter="transport" type="button">Transport &amp; Auto</button>
+            <button class="filter-chip" data-filter="islamic" type="button">Islamic &amp; Lifestyle</button>
+            <button class="filter-chip" data-filter="diy" type="button">DIY &amp; Hardware</button>
+          </div>
+
+          <div class="sort-group" id="projectSort" role="group" aria-label="Sort projects">
+            <button class="sort-chip active" data-sort="stars" type="button">Most Stars</button>
+            <button class="sort-chip" data-sort="recent" type="button">Recently Added</button>
+          </div>
         </div>
 
-        <div id="projectsGrid" class="project-grid"></div>
-        <div id="projectsExpandWrap" class="expand-wrap" hidden>
-          <button id="projectsExpandBtn" class="btn btn-subtle" type="button">Show all projects</button>
+        <div id="projectsGrid" class="project-grid" data-mode="featured">
+          <p class="muted-note">Loading Malaysian projects...</p>
+        </div>
+        <div id="projectsExpandWrap" class="expand-wrap">
+          <a id="projectsAllLink" href="projects.html" class="btn btn-subtle">Show all projects →</a>
         </div>
       </div>
     </section>
@@ -294,16 +303,16 @@
           <h4>Resources</h4>
           <ul>
             <li><a href="#trending">Trending in the Group</a></li>
-            <li><a href="#projects">Malaysian Integrations</a></li>
+            <li><a href="projects.html">Malaysian Integrations</a></li>
+            <li><a href="projects.html#badge">Add Repository Badge</a></li>
             <li><a href="#rules">Rules &amp; Moderators</a></li>
             <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant</a></li>
-            <li><a href="https://www.home-assistant.io/community" target="_blank" rel="noopener">Home Assistant Community</a></li>
           </ul>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
