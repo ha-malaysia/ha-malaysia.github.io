@@ -9,8 +9,10 @@
   <meta property="og:url" content="https://home-assistant.my/projects.html" />
   <meta property="og:title" content="Malaysian Integrations &amp; Projects — Home Assistant Malaysia" />
   <meta property="og:description" content="Open-source Home Assistant integrations, utilities, cards, and guides built by Malaysians for Malaysian homes." />
-  <meta property="og:image" content="https://home-assistant.my/assets/github-org-logo.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://home-assistant.my/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,16 +37,20 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#community">Community</a>
-        <a href="gallery.html">TT Meetups</a>
-        <a href="index.html#trending">Trending</a>
-        <a href="projects.html" aria-current="page">MY Projects</a>
-        <a href="index.html#rules">Rules &amp; Contact</a>
+        <a href="index.html#community" data-i18n="nav.community">Community</a>
+        <a href="gallery.html" data-i18n="nav.meetups">TT Meetups</a>
+        <a href="index.html#trending" data-i18n="nav.highlights">Highlights</a>
+        <a href="projects.html" aria-current="page" data-i18n="nav.projects">MY Projects</a>
+        <a href="index.html#rules" data-i18n="nav.rules">Rules &amp; Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle">Telegram</a>
-        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary">Join FB Group</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+        </div>
+        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle" data-i18n="btn.telegram">Telegram</a>
+        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn.join_fb">Join FB Group</a>
         <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -53,11 +59,11 @@
       </div>
     </div>
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile" hidden>
-      <a href="index.html#community">Community</a>
-      <a href="gallery.html">TT Meetups</a>
-      <a href="index.html#trending">Trending</a>
-      <a href="projects.html">MY Projects</a>
-      <a href="index.html#rules">Rules &amp; Contact</a>
+      <a href="index.html#community" data-i18n="nav.community">Community</a>
+      <a href="gallery.html" data-i18n="nav.meetups">TT Meetups</a>
+      <a href="index.html#trending" data-i18n="nav.highlights">Highlights</a>
+      <a href="projects.html" data-i18n="nav.projects">MY Projects</a>
+      <a href="index.html#rules" data-i18n="nav.rules">Rules &amp; Contact</a>
       <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram (@HAssMalaysia)</a>
     </nav>
   </header>
@@ -67,13 +73,13 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <a href="index.html#projects" class="back-link">← Back to Home</a>
-            <h1>Malaysian Integrations &amp; Projects</h1>
-            <p id="projectsCountLabel">Open-source integrations, utilities, cards, and guides built by Malaysians for Malaysian homes.</p>
+            <a href="index.html#projects" class="back-link" data-i18n="page.back_home">← Back to Home</a>
+            <h1 data-i18n="projects_page.title">Malaysian Integrations &amp; Projects</h1>
+            <p id="projectsCountLabel" data-i18n="projects.desc">Open-source integrations, utilities, cards, and guides built by Malaysians for Malaysian homes.</p>
           </div>
           <div class="project-controls">
             <input id="projectSearch" type="search" class="search-input" placeholder="Search TNB, Daikin, Proton, Air Selangor..." aria-label="Search Malaysian projects" />
-            <a href="https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-primary">
+            <a href="https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="projects.btn_submit">
               + Submit Project
             </a>
           </div>
@@ -85,19 +91,24 @@
             <button class="filter-chip" data-filter="energy" type="button">Energy &amp; Utilities</button>
             <button class="filter-chip" data-filter="climate" type="button">Weather, Flood &amp; AC</button>
             <button class="filter-chip" data-filter="transport" type="button">Transport &amp; Auto</button>
-            <button class="filter-chip" data-filter="islamic" type="button">Islamic &amp; Lifestyle</button>
+            <button class="filter-chip" data-filter="islamic" type="button">Islamic</button>
+            <button class="filter-chip" data-filter="lifestyle" type="button">Lifestyle &amp; Fitness</button>
             <button class="filter-chip" data-filter="diy" type="button">DIY &amp; Hardware</button>
           </div>
 
           <div class="sort-group" id="projectSort" role="group" aria-label="Sort projects">
-            <button class="sort-chip active" data-sort="stars" type="button">Most Stars</button>
-            <button class="sort-chip" data-sort="recent" type="button">Recently Added</button>
+            <button class="sort-chip active" data-sort="recent" type="button">Recently Added</button>
+            <button class="sort-chip" data-sort="stars" type="button">Most Stars</button>
             <button class="sort-chip" data-sort="alpha" type="button">A–Z</button>
           </div>
         </div>
 
         <div id="projectsGrid" class="project-grid" data-mode="all">
-          <p class="muted-note">Loading Malaysian projects...</p>
+          <p class="muted-note js-loading">Loading Malaysian projects...</p>
+          <noscript>
+            <style>.js-loading{display:none}</style>
+            <p class="muted-note">JavaScript is required to browse the interactive directory. View the full list in <a href="https://github.com/ha-malaysia/community-projects/blob/main/projects.json" target="_blank" rel="noopener">projects.json</a> or visit our <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener">Facebook Group</a>.</p>
+          </noscript>
         </div>
 
         <nav id="projectsPagination" class="pagination-bar" aria-label="Projects pagination" hidden></nav>
@@ -117,9 +128,9 @@
           <div class="badge-left">
             <div class="badge-title-row">
               <span class="badge-trophy" aria-hidden="true">🏆</span>
-              <h2>Add a badge to your repository</h2>
+              <h2 data-i18n="badge.title">Add a badge to your repository</h2>
             </div>
-            <p class="badge-lead">
+            <p class="badge-lead" data-i18n-html="badge.lead">
               Listed in our directory? Add a badge to your GitHub <code>README.md</code> or website so visitors can discover your project on Home Assistant Malaysia.
             </p>
 
@@ -130,7 +141,7 @@
 
             <div class="badge-controls-grid">
               <div class="badge-control-group">
-                <span class="badge-control-label">Badge style</span>
+                <span class="badge-control-label" data-i18n="badge.style_label">Badge style</span>
                 <div class="badge-radios" id="badgeStyleGroup" role="radiogroup" aria-label="Badge style">
                   <label class="badge-radio">
                     <input type="radio" name="badgeStyle" value="pill" checked />
@@ -144,7 +155,7 @@
               </div>
 
               <div class="badge-control-group">
-                <span class="badge-control-label">Theme</span>
+                <span class="badge-control-label" data-i18n="badge.theme_label">Theme</span>
                 <div class="badge-radios" id="badgeThemeGroup" role="radiogroup" aria-label="Badge theme">
                   <label class="badge-radio">
                     <input type="radio" name="badgeTheme" value="auto" checked />
@@ -165,13 +176,13 @@
 
           <div class="badge-right">
             <div class="badge-code-header">
-              <span>Copy this code</span>
+              <span data-i18n="badge.copy_title">Copy this code</span>
               <span class="badge-code-lang">HTML / GitHub README</span>
             </div>
             <pre class="badge-code-block"><code id="badgeCodeOutput"></code></pre>
             <div class="badge-copy-row">
-              <button id="badgeCopyBtn" type="button" class="btn btn-primary">Copy code</button>
-              <a href="https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-subtle">
+              <button id="badgeCopyBtn" type="button" class="btn btn-primary" data-i18n="badge.copy_btn">Copy code</button>
+              <a href="https://github.com/ha-malaysia/community-projects/issues/new?template=submit-project.yml" target="_blank" rel="noopener" class="btn btn-subtle" data-i18n="badge.submit_btn">
                 Not listed yet? Submit project →
               </a>
             </div>
@@ -218,7 +229,7 @@
         <div class="footer-col">
           <h4>Resources</h4>
           <ul>
-            <li><a href="index.html#trending">Trending in the Group</a></li>
+            <li><a href="index.html#trending">Highlights from the Group</a></li>
             <li><a href="projects.html">Malaysian Integrations</a></li>
             <li><a href="index.html#rules">Rules &amp; Moderators</a></li>
             <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant</a></li>

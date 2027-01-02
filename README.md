@@ -5,8 +5,8 @@ Community-curated portal for **Home Assistant Malaysia** — highlighting trendi
 - **Facebook Group:** https://www.facebook.com/groups/homeassistantmalaysia
 - **Telegram:** https://t.me/HAssMalaysia
 
-## Updating "Trending in the Group"
-Edit `posts.json` to add or refresh featured/trending posts from the Facebook group. Any commit to `main` automatically deploys when connected to Cloudflare Pages.
+## Updating "Highlights from the Group"
+Edit `posts.json` to add or refresh community highlights from the Facebook group. Any commit to `main` is served via GitHub Pages.
 
 ## Local Preview
 ```bash

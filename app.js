@@ -27,7 +27,7 @@ const PROJECTS_PER_PAGE = 9;
 
 let allProjects = [];
 let activeCategory = "all";
-let activeSort = "stars";
+let activeSort = "recent";
 let currentPage = 1;
 
 function sortProjects(items, sortMode) {
@@ -139,11 +139,19 @@ function renderProjects() {
   if (projectsCountLabel && !isFeaturedMode) {
     const total = allProjects.length;
     const showing = sorted.length;
+    const isMs = document.documentElement.lang === "ms";
     if (total > 0) {
-      projectsCountLabel.textContent =
-        showing === total
-          ? `${total} open-source integrations, utilities, cards, and guides built by Malaysians for Malaysian homes.`
-          : `Showing ${showing} of ${total} Malaysian Home Assistant projects.`;
+      if (isMs) {
+        projectsCountLabel.textContent =
+          showing === total
+            ? `${total} integrasi sumber terbuka, utiliti, kad, dan panduan yang dibina oleh rakyat Malaysia untuk rumah di Malaysia.`
+            : `Memaparkan ${showing} daripada ${total} projek Home Assistant Malaysia.`;
+      } else {
+        projectsCountLabel.textContent =
+          showing === total
+            ? `${total} open-source integrations, utilities, cards, and guides built by Malaysians for Malaysian homes.`
+            : `Showing ${showing} of ${total} Malaysian Home Assistant projects.`;
+      }
     }
   }
 
@@ -248,6 +256,9 @@ async function loadProjectsDirectory() {
     const res = await fetch(PROJECTS_FEED_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
+    if (payload?.ha_release?.version) {
+      updateHaVersionPill(payload.ha_release);
+    }
     const list = Array.isArray(payload) ? payload : payload?.projects;
     if (!Array.isArray(list)) throw new Error("Unexpected projects.json format");
 
@@ -284,7 +295,7 @@ projectSort?.addEventListener("click", (e) => {
   if (!btn) return;
   projectSort.querySelectorAll(".sort-chip").forEach((c) => c.classList.remove("active"));
   btn.classList.add("active");
-  activeSort = btn.dataset.sort || "stars";
+  activeSort = btn.dataset.sort || "recent";
   currentPage = 1;
   renderProjects();
 });
@@ -547,7 +558,30 @@ function showTt(idx) {
 ttPrev?.addEventListener("click", () => showTt(ttIdx - 1));
 ttNext?.addEventListener("click", () => showTt(ttIdx + 1));
 
-// Live Home Assistant Core version pill in header
+// Live Home Assistant Core version pill in header (cached in community-projects/projects.json)
+function updateHaVersionPill(haRelease) {
+  const pill = document.getElementById("haVersionPill");
+  if (!pill || !haRelease?.version) return;
+
+  const version = haRelease.version;
+  let title = `Latest version ${version}`;
+  if (haRelease.published_at) {
+    const dateStr = new Date(`${haRelease.published_at}T00:00:00Z`).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+    title = `Latest version ${version} released ${dateStr}`;
+  }
+
+  pill.textContent = version;
+  pill.title = title;
+  try {
+    sessionStorage.setItem("ha_latest_version_v1", JSON.stringify({ version, title, ts: Date.now() }));
+  } catch {}
+}
+
 async function loadHaVersion() {
   const pill = document.getElementById("haVersionPill");
   if (!pill) return;
@@ -566,30 +600,175 @@ async function loadHaVersion() {
   }
 
   try {
-    const res = await fetch("https://api.github.com/repos/home-assistant/core/releases/latest");
+    const res = await fetch(PROJECTS_FEED_URL);
     if (!res.ok) return;
-    const data = await res.json();
-    const version = data.tag_name;
-    if (!version) return;
-
-    let title = `Latest version ${version}`;
-    if (data.published_at) {
-      const dateStr = new Date(data.published_at).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "UTC",
-      });
-      title = `Latest version ${version} released ${dateStr}`;
+    const payload = await res.json();
+    if (payload?.ha_release?.version) {
+      updateHaVersionPill(payload.ha_release);
     }
-
-    pill.textContent = version;
-    pill.title = title;
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ version, title, ts: Date.now() }));
   } catch {}
 }
 
 loadHaVersion();
+
+// EN / BM language toggle
+const I18N = {
+  en: {
+    "nav.community": "Community",
+    "nav.meetups": "TT Meetups",
+    "nav.highlights": "Highlights",
+    "nav.projects": "MY Projects",
+    "nav.rules": "Rules & Contact",
+    "btn.telegram": "Telegram",
+    "btn.join_fb": "Join FB Group",
+    "hero.title": "The Home Assistant Community Malaysia",
+    "hero.lead": "From first-time smart switches and solar monitoring to late-night Teh Tarik sessions — jom kongsi setup, troubleshoot bersama, and build a local smart home that truly works for you.",
+    "hero.btn_fb": "Join Facebook Group",
+    "hero.btn_guides": "Learning Guides",
+    "hero.btn_tg": "Join Telegram",
+    "community.title": "Inside Our Community",
+    "community.subtitle": "Whether you're renovating a new house, monitoring TNB solar bills, or tinkering with ESPHome — you're in the right place.",
+    "community.c1_title": "Bilingual & Friendly",
+    "community.c1_body": "Discussions flow naturally in English and Bahasa Melayu. Beginners and veterans alike help troubleshoot wiring, YAML, and device choices.",
+    "community.c2_title": "Community Learning Guides",
+    "community.c2_body": "Step-by-step tutorials contributed by members — covering Huawei Solar, Shelly Energy Dashboard, remote access, and local setups.",
+    "community.c3_title": "Built for Local Needs",
+    "community.c3_body": "Members actively build and share open-source tools for Malaysian homes: TNB tariffs, Daikin MY, Proton cars, JAKIM prayer times, and more.",
+    "meetups.title": "Teh Tarik (TT) Meetups",
+    "meetups.desc": "Casual late-night mamak sessions where members share setups, debug YAML, and talk smart homes face-to-face.",
+    "meetups.btn_gallery": "View All TT Gallery →",
+    "meetups.btn_join": "Join Next TT (Telegram)",
+    "highlights.title": "Highlights from the Group",
+    "highlights.desc": "Popular posts, tutorials, and showcases from our private Facebook group. Sign in to Facebook to join the full thread.",
+    "highlights.btn_feed": "Open Live Feed →",
+    "projects.title": "Community-Built Malaysian Integrations & Projects",
+    "projects.desc": "Open-source integrations, utilities, and guides built by Malaysians for Malaysian homes.",
+    "projects.btn_submit": "+ Submit Project",
+    "page.back_home": "← Back to Home",
+    "projects_page.title": "Malaysian Integrations & Projects",
+    "badge.title": "Add a badge to your repository",
+    "badge.lead": "Listed in our directory? Add a badge to your GitHub <code>README.md</code> or website so visitors can discover your project on Home Assistant Malaysia.",
+    "badge.style_label": "Badge style",
+    "badge.theme_label": "Theme",
+    "badge.copy_title": "Copy this code",
+    "badge.copy_btn": "Copy code",
+    "badge.submit_btn": "Not listed yet? Submit project →",
+    "gallery_page.title": "Teh Tarik (TT) Meetups Gallery",
+    "gallery_page.desc": "Memories from our late-night mamak sessions across Malaysia.",
+    "gallery_page.btn_join": "Join Next TT (Telegram) →",
+    "gallery_page.consent": "All meetup photos are shared with member consent. Need a photo blurred or removed? Contact our moderators via <a href=\"https://t.me/HAssMalaysia\" target=\"_blank\" rel=\"noopener\">Telegram (@HAssMalaysia)</a> or the <a href=\"https://www.facebook.com/groups/homeassistantmalaysia\" target=\"_blank\" rel=\"noopener\">Facebook Group</a>.",
+    "banner.title": "Have a question or a smart home build to share?",
+    "banner.desc": "Start with the community's curated Learning Content or ask directly in the Facebook Group & Telegram.",
+    "banner.btn_guides": "Browse Learning Guides",
+    "banner.btn_fb": "Open FB Group",
+    "rules.title": "📜 Community Rules",
+    "rules.r1": "<strong>No promotions or spam</strong> — Give more to this group than you take. Self-promotion and irrelevant links aren't allowed.",
+    "rules.r2": "<strong>Be kind and courteous</strong> — Create a welcoming environment; healthy debates are natural, kindness is required.",
+    "rules.r3": "<strong>No hate speech or bullying</strong> — Everyone should feel safe; degrading comments are not tolerated.",
+    "rules.r4": "<strong>Respect everyone's privacy</strong> — Personal discussions in the group stay in the group.",
+    "rules.note": "Only open-source projects, community meetups, and admin-selected highlights are featured on this hub.",
+    "mods.title": "📬 Reach Out to Our Moderators",
+    "mods.body": "Need help with a post, want to report spam, or have a Malaysian integration/guide you'd like featured on this hub?",
+    "mods.btn_fb": "Message via Facebook Group",
+    "mods.btn_tg": "Chat on Telegram (@HAssMalaysia)",
+  },
+  ms: {
+    "nav.community": "Komuniti",
+    "nav.meetups": "Sesi TT",
+    "nav.highlights": "Sorotan",
+    "nav.projects": "Projek MY",
+    "nav.rules": "Peraturan & Hubungi",
+    "btn.telegram": "Telegram",
+    "btn.join_fb": "Sertai Grup FB",
+    "hero.title": "Komuniti Home Assistant Malaysia",
+    "hero.lead": "Dari suis pintar pertama dan pemantauan solar hingga sesi Teh Tarik lewat malam — jom kongsi setup, selesaikan masalah bersama, dan bina rumah pintar tempatan mengikut cara anda.",
+    "hero.btn_fb": "Sertai Grup Facebook",
+    "hero.btn_guides": "Panduan Belajar",
+    "hero.btn_tg": "Sertai Telegram",
+    "community.title": "Apa Ada dalam Komuniti Kami",
+    "community.subtitle": "Sama ada anda tengah ubah suai rumah baharu, pantau bil solar TNB, atau bereksperimen dengan ESPHome — anda di tempat yang betul.",
+    "community.c1_title": "Dwibahasa & Mesra",
+    "community.c1_body": "Perbincangan berlangsung santai dalam Bahasa Melayu dan Inggeris. Ahli baharu dan otai sama-sama membantu bab pendawaian, YAML, dan pilihan peranti.",
+    "community.c2_title": "Panduan Belajar Komuniti",
+    "community.c2_body": "Tutorial langkah demi langkah sumbangan ahli — meliputi Huawei Solar, Shelly Energy Dashboard, akses jarak jauh, dan setup tempatan.",
+    "community.c3_title": "Dibina untuk Keperluan Tempatan",
+    "community.c3_body": "Ahli aktif membina dan berkongsi projek sumber terbuka untuk rumah di Malaysia: tarif TNB, Daikin MY, kereta Proton, waktu solat JAKIM, dan banyak lagi.",
+    "meetups.title": "Sesi Teh Tarik (TT)",
+    "meetups.desc": "Sesi santai lewat malam di kedai mamak untuk berkongsi setup, selesaikan YAML, dan bersembang tentang rumah pintar secara bersemuka.",
+    "meetups.btn_gallery": "Lihat Semua Galeri TT →",
+    "meetups.btn_join": "Sertai TT Seterusnya (Telegram)",
+    "highlights.title": "Sorotan daripada Grup",
+    "highlights.desc": "Hantaran popular, tutorial, dan perkongsian daripada grup Facebook peribadi kami. Log masuk Facebook untuk sertai perbincangan.",
+    "highlights.btn_feed": "Buka Suapan Langsung →",
+    "projects.title": "Integrasi & Projek Komuniti Malaysia",
+    "projects.desc": "Integrasi sumber terbuka, utiliti, dan panduan yang dibina oleh rakyat Malaysia untuk rumah di Malaysia.",
+    "projects.btn_submit": "+ Hantar Projek",
+    "page.back_home": "← Kembali ke Utama",
+    "projects_page.title": "Integrasi & Projek Malaysia",
+    "badge.title": "Tambah lencana ke repositori anda",
+    "badge.lead": "Tersenarai dalam direktori kami? Tambah lencana pada <code>README.md</code> GitHub atau laman web anda supaya pelawat dapat menemui projek anda di Home Assistant Malaysia.",
+    "badge.style_label": "Gaya lencana",
+    "badge.theme_label": "Tema",
+    "badge.copy_title": "Salin kod ini",
+    "badge.copy_btn": "Salin kod",
+    "badge.submit_btn": "Belum tersenarai? Hantar projek →",
+    "gallery_page.title": "Galeri Sesi Teh Tarik (TT)",
+    "gallery_page.desc": "Kenangan daripada sesi mamak lewat malam kami di seluruh Malaysia.",
+    "gallery_page.btn_join": "Sertai TT Seterusnya (Telegram) →",
+    "gallery_page.consent": "Semua foto pertemuan dikongsi dengan keizinan ahli. Ingin foto dikaburkan atau dipadam? Hubungi moderator kami melalui <a href=\"https://t.me/HAssMalaysia\" target=\"_blank\" rel=\"noopener\">Telegram (@HAssMalaysia)</a> atau <a href=\"https://www.facebook.com/groups/homeassistantmalaysia\" target=\"_blank\" rel=\"noopener\">Grup Facebook</a>.",
+    "banner.title": "Ada soalan atau projek rumah pintar untuk dikongsi?",
+    "banner.desc": "Mulakan dengan Panduan Belajar komuniti atau terus bertanya di Grup Facebook & Telegram.",
+    "banner.btn_guides": "Lihat Panduan Belajar",
+    "banner.btn_fb": "Buka Grup FB",
+    "rules.title": "📜 Peraturan Komuniti",
+    "rules.r1": "<strong>Tiada promosi atau spam</strong> — Kongsi lebih daripada meminta. Promosi diri dan pautan tidak berkaitan tidak dibenarkan.",
+    "rules.r2": "<strong>Berbudi bahasa &amp; hormat</strong> — Wujudkan suasana mesra; perbincangan sihat dialu-alukan, hormat sesama ahli diutamakan.",
+    "rules.r3": "<strong>Tiada ujaran kebencian atau buli</strong> — Semua ahli berhak rasa selamat; komen merendahkan orang lain tidak akan diterima.",
+    "rules.r4": "<strong>Hormati privasi semua</strong> — Perbincangan peribadi dalam grup kekal dalam grup.",
+    "rules.note": "Hanya projek sumber terbuka, sesi pertemuan komuniti, dan sorotan pilihan admin dipaparkan di hab ini.",
+    "mods.title": "📬 Hubungi Moderator Kami",
+    "mods.body": "Perlukan bantuan dengan hantaran, ingin lapor spam, atau ada integrasi/panduan Malaysia untuk dipaparkan di hab ini?",
+    "mods.btn_fb": "Mesej melalui Grup Facebook",
+    "mods.btn_tg": "Sembang di Telegram (@HAssMalaysia)",
+  },
+};
+
+function applyLang(lang) {
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang === "ms" ? "ms" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const isActive = btn.dataset.lang === lang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+  try {
+    localStorage.setItem("ha_my_lang", lang);
+  } catch {}
+  if (allProjects.length > 0 && !isFeaturedMode) {
+    renderProjects();
+  }
+}
+
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyLang(btn.dataset.lang || "en"));
+});
+
+const savedLang = (() => {
+  try {
+    return localStorage.getItem("ha_my_lang") || "en";
+  } catch {
+    return "en";
+  }
+})();
+if (savedLang === "ms") applyLang("ms");
 
 // Mobile navigation menu toggle
 const menuToggle = document.getElementById("menuToggle");

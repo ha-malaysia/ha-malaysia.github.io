@@ -9,8 +9,10 @@
   <meta property="og:url" content="https://home-assistant.my/gallery.html" />
   <meta property="og:title" content="Teh Tarik (TT) Meetups Gallery — Home Assistant Malaysia" />
   <meta property="og:description" content="Memories from our late-night mamak sessions across Malaysia." />
-  <meta property="og:image" content="https://home-assistant.my/assets/github-org-logo.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://home-assistant.my/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,16 +37,20 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#community">Community</a>
-        <a href="gallery.html" aria-current="page">TT Meetups</a>
-        <a href="index.html#trending">Trending</a>
-        <a href="projects.html">MY Projects</a>
-        <a href="index.html#rules">Rules &amp; Contact</a>
+        <a href="index.html#community" data-i18n="nav.community">Community</a>
+        <a href="gallery.html" aria-current="page" data-i18n="nav.meetups">TT Meetups</a>
+        <a href="index.html#trending" data-i18n="nav.highlights">Highlights</a>
+        <a href="projects.html" data-i18n="nav.projects">MY Projects</a>
+        <a href="index.html#rules" data-i18n="nav.rules">Rules &amp; Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle">Telegram</a>
-        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary">Join FB Group</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+        </div>
+        <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-subtle" data-i18n="btn.telegram">Telegram</a>
+        <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn.join_fb">Join FB Group</a>
         <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -53,11 +59,11 @@
       </div>
     </div>
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile" hidden>
-      <a href="index.html#community">Community</a>
-      <a href="gallery.html">TT Meetups</a>
-      <a href="index.html#trending">Trending</a>
-      <a href="projects.html">MY Projects</a>
-      <a href="index.html#rules">Rules &amp; Contact</a>
+      <a href="index.html#community" data-i18n="nav.community">Community</a>
+      <a href="gallery.html" data-i18n="nav.meetups">TT Meetups</a>
+      <a href="index.html#trending" data-i18n="nav.highlights">Highlights</a>
+      <a href="projects.html" data-i18n="nav.projects">MY Projects</a>
+      <a href="index.html#rules" data-i18n="nav.rules">Rules &amp; Contact</a>
       <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram (@HAssMalaysia)</a>
     </nav>
   </header>
@@ -67,11 +73,11 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <a href="index.html#meetups" class="back-link">← Back to Home</a>
-            <h1>Teh Tarik (TT) Meetups Gallery</h1>
-            <p>Memories from our late-night mamak sessions across Malaysia.</p>
+            <a href="index.html#meetups" class="back-link" data-i18n="page.back_home">← Back to Home</a>
+            <h1 data-i18n="gallery_page.title">Teh Tarik (TT) Meetups Gallery</h1>
+            <p data-i18n="gallery_page.desc">Memories from our late-night mamak sessions across Malaysia.</p>
           </div>
-          <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-primary">
+          <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="gallery_page.btn_join">
             Join Next TT (Telegram) →
           </a>
         </div>
@@ -155,6 +161,11 @@
             </div>
           </article>
         </div>
+        <p class="muted-note" style="margin-top: 24px;" data-i18n-html="gallery_page.consent">
+          All meetup photos are shared with member consent. Need a photo blurred or removed? Contact our moderators via
+          <a href="https://t.me/HAssMalaysia" target="_blank" rel="noopener">Telegram (@HAssMalaysia)</a> or the
+          <a href="https://www.facebook.com/groups/homeassistantmalaysia" target="_blank" rel="noopener">Facebook Group</a>.
+        </p>
       </div>
     </section>
   </main>
@@ -196,7 +207,7 @@
         <div class="footer-col">
           <h4>Resources</h4>
           <ul>
-            <li><a href="index.html#trending">Trending in the Group</a></li>
+            <li><a href="index.html#trending">Highlights from the Group</a></li>
             <li><a href="projects.html">Malaysian Integrations</a></li>
             <li><a href="index.html#rules">Rules &amp; Moderators</a></li>
             <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant</a></li>
