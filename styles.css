@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -31,7 +32,7 @@ body {
   color: var(--color-text);
   font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -88,6 +89,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .brand:hover {
@@ -438,6 +440,18 @@ main > section:last-of-type {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+.section-header-row > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .section-header-row > .btn,
+  .section-header-row .project-controls {
+    flex-shrink: 0;
+  }
 }
 
 .search-input {
@@ -1148,6 +1162,11 @@ main > section:last-of-type {
   box-shadow: inset 0 0 0 1px #038fc7;
 }
 
+.highlight-banner > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
 .highlight-banner h3 {
   margin: 0 0 6px;
   font-size: 1.3rem;
@@ -1164,6 +1183,12 @@ main > section:last-of-type {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .highlight-actions {
+    flex-shrink: 0;
+  }
 }
 
 /* Footer with KLCC + KL Tower Skyline */
@@ -1321,5 +1346,14 @@ main > section:last-of-type {
   .header-actions .btn {
     padding: 6px 10px;
     font-size: 0.78rem;
+  }
+  .hero-buttons .btn-hero-light {
+    padding: 10px 15px;
+    font-size: 0.88rem;
+  }
+  .search-input {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 160px;
   }
 }
